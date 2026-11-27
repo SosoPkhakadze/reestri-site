@@ -61,7 +61,7 @@ function renderDocuments() {
     box.innerHTML = '<div class="company-head"><h2>' + esc(c.name || 'Company ' + (i + 1)) + '</h2><button type="button" class="text-button">Change company</button></div><p class="note">' + (state.country === 'AM' ? 'Armenia' : 'Georgia') + (c.number ? ' · ' + esc(c.number) : '') + '</p>';
     $('button', box).addEventListener('click', () => go(1));
     if (state.country === 'GE') {
-      box.insertAdjacentHTML('beforeend', '<p><b>Official registry extract + English summary</b></p><p>USD 49, state fee included.</p>');
+      box.insertAdjacentHTML('beforeend', '<p><b>Official registry extract + English summary</b></p><p>USD 79, state fee included.</p>');
     } else {
       const group = document.createElement('fieldset'); group.style.cssText = 'border:0;padding:0;margin:0';
       group.innerHTML = '<legend class="sr-only">Documents for ' + esc(c.name) + '</legend>';

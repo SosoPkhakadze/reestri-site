@@ -1,4 +1,4 @@
-export const PRICES = { AM: { pack: 350, pack_copies: 500, extract: 200, none: 0, court: 150 }, GE: { extract: 49 } };
+export const PRICES = { AM: { pack: 350, pack_copies: 500, extract: 200, none: 0, court: 150 }, GE: { extract: 79 } };
 export const DOC_LABELS = { pack: 'Extract + current charter', pack_copies: 'Extract + charter + file copies', extract: 'Official extract', none: 'Public court-case check only' };
 export function activeCompanies(state) {
   return (state.mode === 'note' ? state.companies.slice(0, 1) : state.companies).map(c => state.mode === 'note'
@@ -6,7 +6,7 @@ export function activeCompanies(state) {
     : { name: c.name.trim(), number: c.number.trim(), docs: state.country === 'GE' ? 'extract' : c.docs, court: state.country === 'AM' && c.court });
 }
 export function companyFee(country, company) {
-  return country === 'GE' ? 49 : (PRICES.AM[company.docs] ?? 0) + (company.court ? 150 : 0);
+  return country === 'GE' ? 79 : (PRICES.AM[company.docs] ?? 0) + (company.court ? 150 : 0);
 }
 export function estimate(state) {
   const companies = activeCompanies(state);
