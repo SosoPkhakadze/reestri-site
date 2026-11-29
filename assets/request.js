@@ -35,7 +35,7 @@ priceLayout.addEventListener('change', setPriceLayout);
 function showCountryPrices() {
   const country = el('country').value;
   document.querySelectorAll('[data-request-price-country]').forEach(block => { block.hidden = block.dataset.requestPriceCountry !== country; });
-  $('#price-preview').textContent = mode === 'note' ? 'Free first note: USD 0. Paid records are separate.' : country === 'GE' ? 'Georgia extract: USD 79, state fee included' : 'Armenia extracts from USD 200 + costs';
+  $('#price-preview').textContent = mode === 'note' ? 'Free first note: USD 0. Paid records are separate.' : country === 'GE' ? 'Georgia extract: USD 79, state fee included' : 'Armenia extracts from USD 249, all costs included';
   $('#price-details-link').href = '/pricing/?country=' + country;
   $('#free-note-price').hidden = mode !== 'note';
 }
