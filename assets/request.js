@@ -1,4 +1,4 @@
-import { inquiryPayload } from './request-model.js';
+import { inquiryPayload, COUNTRIES, COUNTRY_NAMES } from './request-model.js?v=20261130a';
 const $ = q => document.querySelector(q);
 const form = $('#simple-request-form');
 const params = new URLSearchParams(location.search);
@@ -9,7 +9,12 @@ const sitekey = live ? '0x4AAAAAAGKS3j4B0BufS7J-' : '1x00000000000000000000AA';
 const mode = params.get('mode') === 'note' ? 'note' : 'inquiry';
 let sending = false, widget = null;
 const el = name => form.elements.namedItem(name);
-if (['AM', 'GE'].includes(params.get('country'))) el('country').value = params.get('country');
+if (mode === 'note') document.querySelectorAll('[data-paid-only]').forEach(label => { label.hidden = true; });
+if (COUNTRIES.includes(params.get('country')) && !(mode === 'note' && !['AM', 'GE'].includes(params.get('country')))) el('country').value = params.get('country');
+if (params.get('watch') === '1') {
+  el('notes').value = 'Company watch, 3 months (USD 249): please watch these companies for changes in owners, directors and status.';
+  $('#needs-details').open = true;
+}
 el('companyList').value = (params.get('company') || '').slice(0, 3400);
 if (params.get('describe') === '1') $('#needs-details').open = true;
 if (mode === 'note') {
@@ -32,10 +37,11 @@ function setPriceLayout() {
 }
 setPriceLayout();
 priceLayout.addEventListener('change', setPriceLayout);
+const PRICE_PREVIEW = { AM: 'Armenia extracts from USD 249, all costs included', GE: 'Georgia extract: USD 79, state fee included', TR: 'Turkey packs from USD 290, local costs included', UZ: 'Uzbekistan extract: USD 175', KZ: 'Kazakhstan from USD 150, fixed quote first', KG: 'Kyrgyzstan from USD 150, fixed quote first' };
 function showCountryPrices() {
   const country = el('country').value;
   document.querySelectorAll('[data-request-price-country]').forEach(block => { block.hidden = block.dataset.requestPriceCountry !== country; });
-  $('#price-preview').textContent = mode === 'note' ? 'Free first note: USD 0. Paid records are separate.' : country === 'GE' ? 'Georgia extract: USD 79, state fee included' : 'Armenia extracts from USD 249, all costs included';
+  $('#price-preview').textContent = mode === 'note' ? 'Free first note: USD 0. Paid records are separate.' : PRICE_PREVIEW[country];
   $('#price-details-link').href = '/pricing/?country=' + country;
   $('#free-note-price').hidden = mode !== 'note';
 }
@@ -89,7 +95,7 @@ form.addEventListener('submit', async e => {
     $('#done-confirmation').textContent = local ? 'Local preview only. No request or email was sent.' : result.confirmationStatus === 'unavailable' ? 'Your request is saved. Soso will reply to ' + payload.email + '. An automatic confirmation is unavailable, so please keep this reference.' : 'Reestri will email a confirmation to ' + payload.email + ' from orders@reestri.io.';
     if (mode === 'note') { $('#done-title').textContent = 'Free-note request received.'; $('#done-next').textContent = 'Soso will review what the public registers show and reply personally. Paid official documents are quoted separately.'; }
     const summary = $('#done-summary');
-    for (const text of [values.country === 'AM' ? 'Armenia' : 'Georgia', payload.companies.map(c => c.name).join('\n'), payload.email, values.notes, values.deadline ? 'Requested deadline: ' + values.deadline : '', file ? 'Attachment: ' + file.name : '']) {
+    for (const text of [COUNTRY_NAMES[values.country], payload.companies.map(c => c.name).join('\n'), payload.email, values.notes, values.deadline ? 'Requested deadline: ' + values.deadline : '', file ? 'Attachment: ' + file.name : '']) {
       if (!text) continue; const p = document.createElement('p'); p.textContent = text; summary.append(p);
     }
     $('#receipt-email').href = 'mailto:soso@reestri.io?subject=' + encodeURIComponent('Records request ' + result.id);

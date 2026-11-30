@@ -10,8 +10,12 @@
         <fieldset class="country-control"><legend>Country</legend><div class="country-options">
           <label><input type="radio" name="country" value="AM" checked><span>Armenia</span></label>
           <label><input type="radio" name="country" value="GE"><span>Georgia</span></label>
+          <label data-paid-only><input type="radio" name="country" value="TR"><span>Turkey</span></label>
+          <label data-paid-only><input type="radio" name="country" value="UZ"><span>Uzbekistan</span></label>
+          <label data-paid-only><input type="radio" name="country" value="KZ"><span>Kazakhstan</span></label>
+          <label data-paid-only><input type="radio" name="country" value="KG"><span>Kyrgyzstan</span></label>
         </div></fieldset>
-        <label class="field">Company names or registration numbers<textarea name="companyList" rows="3" maxlength="3400" autocomplete="off" placeholder="Paste one or several companies, one per line" aria-describedby="company-hint" required></textarea><span class="hint" id="company-hint">Up to 20 companies in the same country. A name or number is enough. For Turkey, Uzbekistan, Kazakhstan or Kyrgyzstan, <a href="mailto:soso@reestri.io">email Soso</a> with the company names.</span></label>
+        <label class="field">Company names or registration numbers<textarea name="companyList" rows="3" maxlength="3400" autocomplete="off" placeholder="Paste one or several companies, one per line" aria-describedby="company-hint" required></textarea><span class="hint" id="company-hint">Up to 20 companies in the same country. A name or number is enough.</span></label>
         <label class="field">Your email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="you@yourfirm.com" required></label>
         <details class="form-disclosure" id="needs-details"><summary>Describe what you need <span class="optional">(optional)</span></summary><div><label class="field">What do you want to establish?<textarea name="notes" rows="3" maxlength="2000" placeholder="Not sure which documents? Tell me what you need to find out."></textarea></label></div></details>
         <details class="form-disclosure"><summary>Name, firm, deadline or attachment <span class="optional">(optional)</span></summary><div>
@@ -41,6 +45,26 @@
             <dl class="request-fees"><div><dt>Official company extract</dt><dd>USD 79</dd></div><div><dt>Person search</dt><dd>USD 150</dd></div><div><dt>Property extract</dt><dd>USD 99</dd></div></dl>
             <p class="price-cost-note">State fees and English summary included. Same day + USD 45. A different scope is quoted separately.</p>
           </div>
+          <div data-request-price-country="TR" hidden>
+            <p class="price-guide-country">Turkey <span>Through an Istanbul firm</span></p>
+            <dl class="request-fees"><div><dt>Basic pack</dt><dd>USD 290</dd></div><div><dt>Full history pack</dt><dd>USD 550</dd></div><div><dt>Extra Gazette notice</dt><dd>+ USD 25</dd></div></dl>
+            <p class="price-cost-note">Local costs and English summary included. We check what is on file and quote within one working day. Delivery usually 2 to 4 working days.</p>
+          </div>
+          <div data-request-price-country="UZ" hidden>
+            <p class="price-guide-country">Uzbekistan <span>Through a Tashkent firm</span></p>
+            <dl class="request-fees"><div><dt>Extended official extract</dt><dd>USD 175</dd></div><div><dt>Apostille</dt><dd>+ USD 95</dd></div></dl>
+            <p class="price-cost-note">Founders and their shares, director, address and status, with an English summary. Usually within one working day.</p>
+          </div>
+          <div data-request-price-country="KZ" hidden>
+            <p class="price-guide-country">Kazakhstan</p>
+            <dl class="request-fees"><div><dt>Registration certificate and history</dt><dd>from USD 150</dd></div></dl>
+            <p class="price-cost-note">We confirm the route and a fixed price within one working day. Participants' shares are not shown in this record.</p>
+          </div>
+          <div data-request-price-country="KG" hidden>
+            <p class="price-guide-country">Kyrgyzstan</p>
+            <dl class="request-fees"><div><dt>Certified extract or archive copies</dt><dd>from USD 150</dd></div></dl>
+            <p class="price-cost-note">We confirm the route and a fixed price within one working day. Archive copies take about 5 days.</p>
+          </div>
           <a class="price-details-link" id="price-details-link" href="/pricing/">All fees, costs and timing</a>
           <p class="price-guide-assurance">No charge when you send this request.</p>
         </div>
@@ -65,5 +89,5 @@
     <div class="actions"><a class="btn" href="/">Back to home</a><button type="button" class="text-button" data-print>Save this summary</button><a href="/records/">Send another request</a></div>
   </section>
 </main>
-<script type="module" src="/assets/request.js?v=20261127a"></script>
+<script type="module" src="/assets/request.js?v=20261130a"></script>
 <footer class="site-footer"><div class="wrap"><div class="footer-main"><a class="brand" href="/" aria-label="Reestri home"><img class="brand-mark" src="/assets/brand/reestri-mark.svg" width="32" height="32" alt=""><span>Reestri</span></a><address class="footer-contact"><a href="mailto:soso@reestri.io">soso@reestri.io</a><a href="tel:+995591917197">+995 591 917 197</a><a href="https://www.linkedin.com/company/144809915/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></address></div><div class="footer-bottom"><span>Independent records service. Kutaisi, Georgia.</span><div class="footer-links"><a href="/requests/">Existing request</a><a href="/tools/">Data tools</a><a href="/coverage/">Sources and limits</a><a href="/privacy/">Privacy</a><a href="/data/">Research</a></div></div><p class="footer-languages">English, Georgian and Russian · © 2026 Reestri</p></div></footer><button class="help-launch request-help" data-open-help aria-haspopup="dialog" aria-controls="records-guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16v1"/></svg><span>Find the right record</span></button><dialog class="help-dialog" id="records-guide" aria-labelledby="guide-title"><div class="dialog-head"><h2 id="guide-title">Records guide</h2><button class="dialog-close" id="help-close" type="button">Close</button></div><div class="dialog-body"><p class="note">Quick answers and useful links.</p><label class="field">What would you like to find?<input type="search" id="help-search" placeholder="Try prices, owners or timing"></label><div class="faq-list" id="faq-list"></div><div class="faq-answer" id="faq-answer" hidden></div><p class="note" style="margin-top:25px">For a specific company or an unusual request, <a href="mailto:soso@reestri.io">contact Soso</a>.</p></div></dialog><script src="/assets/site.js?v=20261127a" defer></script></body></html>

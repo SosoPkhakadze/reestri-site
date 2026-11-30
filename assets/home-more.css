@@ -1,0 +1,51 @@
+/* Home page sections added 30 Nov 2026: what we do, countries, company watch, who uses it. */
+.forest-hero-copy .hero-who{font-size:16px;color:var(--mint);margin-top:10px}
+.home-what,.home-countries,.home-who{padding-top:56px}
+.home-what h2,.home-countries h2,.home-who h2{font-size:34px;font-weight:750;letter-spacing:-.045em;line-height:1.2;margin:0 0 18px;color:var(--ink)}
+.home-what-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;max-width:1100px}
+.home-lead{font-size:19px;line-height:1.55;margin:0;color:var(--text)}
+.home-points,.who-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.home-points li,.who-list li{position:relative;padding-left:21px;font-size:15px;line-height:1.5;color:var(--text)}
+.home-points li::before,.who-list li::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--mint)}
+.home-points strong,.who-list strong{color:var(--ink)}
+.home-sub{margin:-6px 0 18px;font-size:14px;color:var(--muted)}
+.country-rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line);max-width:1100px}
+.country-rows li{display:grid;grid-template-columns:130px 1fr 130px 210px 70px;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.cr-name{font-weight:720;color:var(--ink)}
+.cr-what{color:var(--text)}
+.cr-price{font-weight:720;color:var(--green);white-space:nowrap}
+.cr-time{color:var(--muted);font-size:14px}
+.cr-link{font-size:14px;justify-self:end}
+.home-more-link{display:inline-block;margin-top:16px;font-size:14px}
+.home-watch{margin-top:64px;background:var(--green);color:var(--paper)}
+.home-watch-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:52px;padding-bottom:52px}
+.home-kicker{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mint)}
+.home-watch h2{font-size:34px;font-weight:750;letter-spacing:-.045em;line-height:1.2;margin:0 0 16px;color:var(--paper)}
+.home-watch-copy p{font-size:16px;line-height:1.55;margin:0 0 22px;color:var(--paper)}
+.home-watch .btn{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.home-watch .btn:hover,.home-watch .btn:focus-visible{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.home-watch-terms{background:rgba(246,241,231,.08);border:1px solid rgba(246,241,231,.22);border-radius:10px;padding:24px 26px}
+.watch-price{margin:0 0 14px;font-size:30px;font-weight:750;letter-spacing:-.03em;color:var(--paper)}
+.watch-price span{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--mint);margin-top:2px}
+.home-watch-terms ul{margin:0 0 14px;padding-left:18px;display:grid;gap:8px}
+.home-watch-terms li{font-size:15px;line-height:1.5}
+.watch-note{margin:0;font-size:13px;line-height:1.5;opacity:.85}
+.home-who .who-list{grid-template-columns:1fr 1fr;gap:14px 48px;max-width:1100px}
+@media(max-width:1100px){
+.home-what h2,.home-countries h2,.home-who h2,.home-watch h2{font-size:29px}
+.country-rows li{grid-template-columns:110px 1fr 120px;grid-template-areas:"name what price" "name time link"}
+.cr-name{grid-area:name}.cr-what{grid-area:what}.cr-price{grid-area:price}.cr-time{grid-area:time}.cr-link{grid-area:link}
+}
+@media(max-width:760px){
+.home-what,.home-countries,.home-who{padding-top:40px}
+.home-what h2,.home-countries h2,.home-who h2,.home-watch h2{font-size:25px}
+.home-what-grid,.home-watch-inner,.home-who .who-list{grid-template-columns:1fr;gap:22px}
+.home-lead{font-size:17px}
+.forest-hero-copy .hero-who{max-width:15em;font-size:15px}
+.country-rows li{grid-template-columns:1fr auto;grid-template-areas:"name price" "what what" "time link";gap:4px 12px;padding:14px 0}
+.cr-link{justify-self:end}
+.home-watch{margin-top:44px}
+.home-watch-inner{padding-top:38px;padding-bottom:38px}
+.home-watch-terms{padding:20px 18px}
+.watch-price{font-size:26px}
+}

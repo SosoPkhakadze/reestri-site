@@ -1,3 +1,6 @@
+export const COUNTRIES = ['AM', 'GE', 'TR', 'UZ', 'KZ', 'KG'];
+export const COUNTRY_NAMES = { AM: 'Armenia', GE: 'Georgia', TR: 'Turkey', UZ: 'Uzbekistan', KZ: 'Kazakhstan', KG: 'Kyrgyzstan' };
+
 export function readCompanies(value, mode = 'inquiry') {
   const names = String(value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   if (!names.length) return { error: 'Add a company name or registration number.' };
@@ -10,7 +13,8 @@ export function inquiryPayload(values, token, file) {
   const mode = values.mode === 'note' ? 'note' : 'inquiry';
   const parsed = readCompanies(values.companyList, mode);
   if (parsed.error) return parsed;
-  if (!['AM', 'GE'].includes(values.country)) return { error: 'Choose Armenia or Georgia.' };
+  if (!COUNTRIES.includes(values.country)) return { error: 'Choose a country.' };
+  if (mode === 'note' && !['AM', 'GE'].includes(values.country)) return { error: 'The free first note covers Armenia and Georgia. For other countries, send a normal request.' };
   const email = String(values.email || '').trim().toLowerCase();
   if (email.length > 160 || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/i.test(email)) return { error: 'Enter a valid email address so Soso can reply.' };
   if (!values.consent) return { error: 'Please agree to the use of your details to handle this request.' };
