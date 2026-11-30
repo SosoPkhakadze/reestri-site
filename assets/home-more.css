@@ -49,3 +49,5 @@
 .home-watch-terms{padding:20px 18px}
 .watch-price{font-size:26px}
 }
+a.cr-name{text-decoration:none}
+a.cr-name:hover,a.cr-name:focus-visible{text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:3px;text-underline-offset:4px}

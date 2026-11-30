@@ -1,0 +1,42 @@
+# Reestri
+
+> Reestri is an independent official company records desk in Kutaisi, Georgia. It orders official company records from government registers in Georgia, Armenia, Turkey, Uzbekistan, Kazakhstan and Kyrgyzstan, and sends them with a plain English summary that points to the page behind every fact. Buyers are law firms, due diligence and investigations firms, asset recovery teams and compliance teams. A written price and timing are given before anything is ordered. No account or subscription.
+
+Prices are per company in USD and include local fees unless noted:
+
+- Georgia: official registry extract (founders and shares, directors, pledges, court bans, tax liens), USD 79, next working day; same day +45.
+- Armenia: State Register extract USD 249, extract with the current charter USD 449, all costs included.
+- Turkey: basic pack (registry summary and up to 4 Trade Registry Gazette notices) USD 290; full history pack (all notices, articles and amendments, directors and signing powers) USD 550; 2 to 4 working days.
+- Uzbekistan: extended official extract with founders and their shares, USD 175, usually one working day.
+- Kazakhstan and Kyrgyzstan: from USD 150, fixed quote within one working day.
+- Company watch: USD 249 for 3 months, up to 10 companies in Georgia or Armenia; weekly register checks and an English alert when owners, directors or status change. One payment, no auto-renewal.
+
+## Main pages
+
+- [Home](https://reestri.io/): what Reestri does, countries and prices, company watch
+- [Prices](https://reestri.io/pricing/): full price list per country
+- [Send a request](https://reestri.io/records/): request form for all six countries, no payment to ask
+- [About](https://reestri.io/about/): who runs Reestri
+- [Sources and limits](https://reestri.io/coverage/): which registers are used and what they cannot show
+
+## Country guides
+
+- [Georgian company extract in English](https://reestri.io/guides/georgian-company-extract-in-english/)
+- [Check a Georgian company](https://reestri.io/guides/check-a-georgian-company/)
+- [Verify an Armenian company](https://reestri.io/guides/verify-an-armenian-company/)
+- [Armenian beneficial owners](https://reestri.io/guides/armenia-beneficial-owners/)
+- [Turkish company registry records in English](https://reestri.io/guides/turkish-company-registry-extract/)
+- [Turkish Trade Registry Gazette notices](https://reestri.io/guides/turkish-trade-registry-gazette/)
+- [Uzbekistan company extract](https://reestri.io/guides/uzbekistan-company-extract/)
+- [Kazakhstan company registry check by BIN](https://reestri.io/guides/kazakhstan-company-registry/)
+- [Kyrgyzstan company registry](https://reestri.io/guides/kyrgyzstan-company-registry/)
+
+## Samples
+
+- [Georgian extract, English summary (PDF)](https://reestri.io/samples/georgia-extract-english-summary-sample.pdf)
+- [Armenian charter comparison (PDF)](https://reestri.io/samples/armenia-charter-comparison-sample.pdf)
+- [Turkish filing summary (PDF)](https://reestri.io/samples/turkey-filing-sample.pdf)
+
+## Contact
+
+soso@reestri.io
