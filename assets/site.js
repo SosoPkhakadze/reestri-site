@@ -78,12 +78,20 @@ $$('a[href="#request-prices"]').forEach(link => link.addEventListener('click', (
   if (detail) { detail.open = true; $('summary', detail)?.focus({ preventScroll: true }); }
 }));
 $$('[data-country-selector]').forEach(group => {
-  $$('button', group).forEach(button => button.addEventListener('click', () => {
-    $$('button', group).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    $$('[data-country-price]').forEach(p => { p.hidden = p.dataset.countryPrice !== button.dataset.country; });
-  }));
+  const buttons = $$('button', group);
   const requestedCountry = new URLSearchParams(location.search).get('country');
-  if (/^[A-Z]{2}$/.test(requestedCountry || '') && requestedCountry !== 'AM') $(`button[data-country="${requestedCountry}"]`, group)?.click();
+  const centralAsiaCountry = ['KZ', 'KG'].includes(requestedCountry) ? requestedCountry : null;
+  const pricingCountry = centralAsiaCountry ? 'CA' : requestedCountry;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const country = button.dataset.country;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    $$('[data-country-price]').forEach(p => { p.hidden = p.dataset.countryPrice !== country; });
+    const requestCountry = country === 'CA' ? centralAsiaCountry : country;
+    $('.header-action')?.setAttribute('href', requestCountry ? '/records/?country=' + requestCountry : '/records/');
+  }));
+  const initialButton = buttons.find(button => button.dataset.country === pricingCountry)
+    ?? buttons.find(button => button.getAttribute('aria-pressed') === 'true');
+  initialButton?.click();
 });
 const search = $('#guide-search');
 let country = 'all';
