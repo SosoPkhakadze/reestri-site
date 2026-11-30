@@ -19,7 +19,7 @@ export function inquiryPayload(values, token, file) {
   if (email.length > 160 || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/i.test(email)) return { error: 'Enter a valid email address so Soso can reply.' };
   if (!values.consent) return { error: 'Please agree to the use of your details to handle this request.' };
   const fd = new FormData();
-  for (const [key, value] of Object.entries({ mode, country: values.country, companies: JSON.stringify(parsed.companies), email, consent: 'yes', turnstile: token, firm: values.firm || '', contact: values.contact || '', notes: values.notes || '', deadline: mode === 'note' ? '' : values.deadline || '', website: values.website || '' })) fd.set(key, value);
+  for (const [key, value] of Object.entries({ mode, country: values.country, companies: JSON.stringify(parsed.companies), email, consent: 'yes', turnstile: token, firm: values.firm || '', contact: values.contact || '', notes: values.notes || '', deadline: mode === 'note' ? '' : values.deadline || '', website: values.website || '', source: String(values.source || '').slice(0, 300), gclid: /^[A-Za-z0-9_-]{10,255}$/.test(values.gclid || '') ? values.gclid : '' })) fd.set(key, value);
   if (file?.size) fd.set('nda', file);
   return { fd, companies: parsed.companies, email, mode };
 }

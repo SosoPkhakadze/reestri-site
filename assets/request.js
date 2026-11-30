@@ -1,4 +1,4 @@
-import { inquiryPayload, COUNTRIES, COUNTRY_NAMES } from './request-model.js?v=20261130a';
+import { inquiryPayload, COUNTRIES, COUNTRY_NAMES } from './request-model.js?v=20261130c';
 const $ = q => document.querySelector(q);
 const form = $('#simple-request-form');
 const params = new URLSearchParams(location.search);
@@ -55,6 +55,12 @@ function showError(message, target) {
   errorBox.scrollIntoView({ block: 'nearest' });
 }
 form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); errorBox.hidden = true; });
+// Count a started request once per page view, marked when the visit came from a tagged ad (no form content is sent).
+form.addEventListener('input', () => {
+  if (!live) return;
+  let ad = ''; try { ad = sessionStorage.getItem('reestri_src') ? 'ad-visit' : ''; } catch {}
+  try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({ p: '/records/start/' + mode, r: ad })); } catch {}
+}, { once: true });
 if (local) {
   const banner = document.createElement('p'); banner.className = 'local-test-banner'; banner.textContent = 'Local preview. No request, email or attachment leaves this computer.';
   $('#request-layout').before(banner);
@@ -73,6 +79,7 @@ form.addEventListener('submit', async e => {
   errorBox.hidden = true;
   const values = { mode, country: el('country').value, consent: el('consent').checked };
   for (const name of ['companyList','email','notes','contact','firm','deadline','website']) values[name] = el(name).value.trim();
+  try { values.source = sessionStorage.getItem('reestri_src') || ''; values.gclid = sessionStorage.getItem('reestri_gclid') || ''; } catch { values.source = ''; values.gclid = ''; }
   const file = el('nda').files[0];
   const payload = inquiryPayload(values, local ? 'local-preview' : widget !== null ? window.turnstile?.getResponse(widget) || '' : '', file);
   if (payload.error) {

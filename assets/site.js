@@ -198,3 +198,27 @@ $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()
 if (/^(www\.)?reestri\.io$/.test(location.hostname)) {
   try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({ p: location.pathname, r: document.referrer ? new URL(document.referrer).hostname : '' })); } catch {}
 }
+
+// Ad and campaign attribution for this visit only (sessionStorage: nothing survives the browser session).
+// The last tagged landing in the visit wins. The full Google click ID is kept separately so it is never cut short.
+try {
+  const q = new URLSearchParams(location.search);
+  if (q.get('utm_source') || q.get('gclid')) {
+    const parts = [q.get('utm_source') || 'google', q.get('utm_medium'), q.get('utm_campaign'),
+      q.get('utm_content') ? 'group ' + q.get('utm_content') : '', q.get('utm_term') ? 'keyword ' + q.get('utm_term') : '',
+      'landed ' + location.pathname, new Date().toISOString().slice(0, 16) + 'Z'].filter(Boolean);
+    sessionStorage.setItem('reestri_src', parts.join(' / ').slice(0, 300));
+    const g = q.get('gclid');
+    if (g && /^[A-Za-z0-9_-]{10,255}$/.test(g)) sessionStorage.setItem('reestri_gclid', g);
+    else sessionStorage.removeItem('reestri_gclid');
+  }
+} catch {}
+// Count email and phone link clicks as assists (no personal data), marked when the visit came from a tagged ad.
+if (/^(www\.)?reestri\.io$/.test(location.hostname)) {
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="mailto:"],a[href^="tel:"]');
+    if (!a) return;
+    let ad = ''; try { ad = sessionStorage.getItem('reestri_src') ? 'ad-visit' : ''; } catch {}
+    try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({ p: '/contact/' + (a.href.startsWith('tel:') ? 'phone' : 'email') + location.pathname, r: ad })); } catch {}
+  });
+}
