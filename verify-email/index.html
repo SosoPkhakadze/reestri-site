@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#132f22">
+  <title>Confirm your reply email | Reestri</title>
+  <link rel="icon" href="/assets/favicon.svg?v=20261120b" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=20261127a">
+  <link rel="stylesheet" href="/assets/open-file.css?v=20261127a">
+  <link rel="stylesheet" href="/assets/forest-amber.css?v=20261127a">
+  <link rel="stylesheet" href="/assets/header-prices.css?v=20261127a">
+  <style>
+    .verify-page{max-width:760px;padding-top:68px;padding-bottom:88px;min-height:65vh}
+    .verify-page h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.055em;max-width:14ch;margin:12px 0 22px}
+    .verify-page .open-intro{font-size:20px;line-height:1.55;max-width:44ch}
+    .verify-page .reference{margin:0 0 26px;overflow-wrap:anywhere}
+    .verify-page .actions{margin-top:28px;flex-wrap:wrap;gap:16px}
+    .verify-page .confirmation-status{min-height:1.6em;margin-top:22px;max-width:48ch}
+    .verify-page .confirmation-boundary{border-top:1px solid var(--line,#cdd7ce);padding-top:24px;margin-top:38px;max-width:48ch}
+    .verify-page .confirmed-address{overflow-wrap:anywhere;font-size:19px;font-weight:650}
+    .verify-page .verification-recovery{max-width:48ch}
+    .verify-footer{border-top:1px solid var(--line,#cdd7ce);padding:24px 0 32px}
+    .verify-footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+    @media(max-width:600px){.verify-page{padding-top:40px;padding-bottom:58px}.verify-page .open-intro{font-size:18px}.verify-page .btn{width:100%}}
+  </style>
+</head>
+<body class="open-file forest-theme">
+  <a class="skip-link" href="#email-confirm-page">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Reestri home"><img class="brand-mark" src="/assets/brand/reestri-mark.svg" width="44" height="44" alt=""><span>Reestri</span></a></div></header>
+  <main class="wrap verify-page" id="email-confirm-page">
+    <p class="reference" id="verification-reference"></p>
+    <h1 id="verification-title" tabindex="-1">Confirm your email.</h1>
+    <p class="open-intro" id="verification-intro">Confirm this reply address so Soso can respond about your records request.</p>
+    <p class="confirmed-address" id="confirmed-email" hidden></p>
+    <noscript><p>Please enable JavaScript to confirm, or return to your request receipt and contact Soso with its reference.</p></noscript>
+    <div class="actions" id="confirmation-actions"><button class="btn" id="confirm-email" type="button" hidden>Confirm email address</button></div>
+    <p class="confirmation-status" id="verification-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="verification-recovery" id="verification-recovery" hidden><p>Return to your request receipt to send a new link or correct the address. You can also <a id="verification-email-help" href="mailto:soso@reestri.io">email Soso</a> or <a id="verification-whatsapp-help" href="https://wa.me/995591917197" rel="noreferrer">message him on WhatsApp</a> with your reference.</p></div>
+    <p class="confirmation-boundary small">Email confirmation does not place an order, approve a quote or start paid work.</p>
+  </main>
+  <footer class="verify-footer"><div class="wrap"><span>Reestri.io, Kutaisi, Georgia</span><a href="/">Back to Reestri</a></div></footer>
+  <script type="module" src="/assets/verify-email.js?v=20261209b"></script>
+</body>
+</html>
