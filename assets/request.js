@@ -40,7 +40,7 @@ function setPriceLayout() {
 }
 setPriceLayout();
 priceLayout.addEventListener('change', setPriceLayout);
-const PRICE_PREVIEW = { AM: 'Armenia extracts from USD 249, all costs included', GE: 'Georgia extract: USD 79, state fee included', TR: 'Turkey packs from USD 290, local costs included', UZ: 'Uzbekistan extract: USD 175', KZ: 'Kazakhstan from USD 150, fixed quote first', KG: 'Kyrgyzstan from USD 150, fixed quote first' };
+const PRICE_PREVIEW = { AM: 'Armenia extracts from USD 249, all costs included', GE: 'Georgia extract: USD 79, state fee included', TR: 'Turkey packs from USD 290, local costs included', UZ: 'Uzbekistan extract: USD 175', KZ: 'Kazakhstan from USD 150, fixed quote first', KG: 'Kyrgyzstan: quoted per case, fixed quote first' };
 function showCountryPrices() {
   const country = el('country').value;
   document.querySelectorAll('[data-request-price-country]').forEach(block => { block.hidden = block.dataset.requestPriceCountry !== country; });
