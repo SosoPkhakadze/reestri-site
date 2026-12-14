@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://reestri.io/ka/terms/">
+<link rel="icon" href="/assets/favicon.svg?v=20261120b" type="image/svg+xml">
+<title>მომსახურების პირობები, Reestri.io</title>
+<style>:root{--paper:#f6f1e7;--sheet:#fffdf8;--ink:#183225;--text:#293e32;--muted:#5a695c;--line:#d6d7c9;--green:#194e34;--ok:#1c6b45;--warn:#8a5200;--warnbg:#f7e6c4;--bad:#a12222}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:940px;margin:0 auto;padding:28px 24px 64px}
+header{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;color:var(--ink);margin-bottom:28px}
+.mk svg{width:30px;height:30px;display:block}
+header span{margin-left:auto;font-weight:400;font-size:15px;color:var(--muted)}
+form{display:flex;gap:10px}
+label{display:block;font-size:16px;color:var(--muted);margin-bottom:6px}
+input{flex:1;min-width:0;font:600 26px/1 "Segoe UI",sans-serif;letter-spacing:.04em;padding:15px 16px;border:1.5px solid var(--green);border-radius:6px;background:var(--sheet);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e0a43a;outline-offset:2px}
+form button{font-weight:600;padding:0 30px;border:0;border-radius:6px;background:var(--green);color:#fff}
+form button:disabled{opacity:.6;cursor:wait}
+.ex{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 30px;font-size:16px}
+.ex button{background:none;border:0;padding:4px 0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+#out{min-height:120px}
+#keybox{margin-bottom:18px}#keybox input{width:100%;font-size:17px;letter-spacing:0;font-weight:400}
+.price{width:100%;border-collapse:collapse;margin-top:16px;background:var(--sheet);border:1px solid var(--line);font-size:17px}.price caption{text-align:left;font-weight:600;color:var(--ink);padding-bottom:8px}.price td{padding:12px 20px;border-top:1px solid var(--line)}.price td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.wait{color:var(--muted);font-size:20px}
+h1{font-size:34px;line-height:1.2;margin:0 0 4px;color:var(--ink)}
+.sub{color:var(--muted);margin:0 0 18px;font-size:16px}
+dl{margin:0;background:var(--sheet);border:1px solid var(--line);border-radius:8px}
+.row{display:grid;grid-template-columns:170px 1fr 210px;gap:18px;padding:17px 20px;border-top:1px solid var(--line);align-items:start}
+.row:first-child{border-top:0}
+dt{font-weight:600;color:var(--ink)}
+dd{margin:0}
+.v{font-size:20px;color:var(--ink)}
+.v div{display:flex;justify-content:space-between;gap:16px}
+.v b{font-weight:600;white-space:nowrap}
+.s{font-size:15px;color:var(--muted)}
+.m{font-weight:600;font-size:16px;color:var(--ok)}
+.warn .m{color:var(--warn)}.bad .m{color:var(--bad)}
+.note{background:var(--warnbg);border-radius:8px;padding:15px 20px;margin-top:16px;color:#4b3206}
+.note p{margin:0}.note ul{margin:6px 0 0;padding-left:22px}
+.hand{background:var(--sheet);border:1px solid var(--line);color:var(--text)}
+.src{font-size:14px;color:var(--muted);margin-top:16px}
+details{margin-top:16px}summary{cursor:pointer;color:var(--green);font-size:16px}
+pre{background:#14281d;color:#dcebdd;padding:16px;border-radius:8px;overflow:auto;max-height:420px;font:14px/1.5 Consolas,monospace}
+@media(max-width:700px){form{flex-direction:column}form button{padding:14px}.row{grid-template-columns:1fr;gap:4px}h1{font-size:26px}}
+
+[hidden]{display:none!important}
+.lnk{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;font-size:15px}
+h2{font-size:24px;color:var(--ink);margin:44px 0 12px}
+.btn{font-weight:600;padding:13px 22px;border:0;border-radius:6px;background:var(--green);color:#fff}
+.btn.alt{background:none;border:1.5px solid var(--green);color:var(--green)}
+.btn:disabled{opacity:.55;cursor:default}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:26px}
+.bar strong{font-size:30px;color:var(--ink);line-height:1.1}.bar .btn{margin-left:auto}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:26px}
+.panel p{margin:0 0 14px}.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.picks button{padding:10px 18px;border:1.5px solid var(--line);border-radius:6px;background:none;color:var(--ink);font-weight:600}
+.picks button[aria-pressed=true]{border-color:var(--green);background:#e4efe4}
+.amount{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.amount div{flex:1;min-width:150px}.amount input{width:100%;font-size:22px;letter-spacing:0;padding:12px 14px}
+.msg{padding:14px 20px;border-radius:8px;margin-bottom:20px;background:#e4efe4;color:#123b26}.msg.bad{background:#f6dfdb;color:#7a1a1a}.msg.wait2{background:var(--warnbg);color:#4b3206}
+.buy{background:var(--sheet);border:1px solid var(--line);border-radius:8px;margin-top:16px;padding:18px 20px}.buy p{margin:0 0 14px}.buy strong{color:var(--ink)}.buy .opts{display:flex;flex-wrap:wrap;gap:10px}
+table.t{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--line);font-size:16px}
+.t th{text-align:left;font-weight:600;color:var(--muted);font-size:14px}.t th,.t td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:top}.t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.scroll{overflow-x:auto}.test{background:var(--warnbg);color:#4b3206;padding:9px 20px;text-align:center;font-size:15px}
+@media(max-width:700px){.bar .btn{margin-left:0;width:100%}.buy .btn{width:100%}h2{margin-top:34px}.t th,.t td{padding:10px 12px}}
+header{flex-wrap:wrap}header span{display:flex;align-items:center;gap:20px}
+.langs{display:flex;gap:2px}.langs button,.langs a{background:none;border:0;border-radius:6px;padding:7px 11px;color:var(--green);font-size:15px;text-decoration:none}
+.langs [aria-pressed=true],.langs [aria-current]{background:#e4efe4;font-weight:600;color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}a{color:var(--green);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a43a;outline-offset:2px}
+.more{margin-top:12px}
+.doc{max-width:760px}.doc p{margin:0 0 14px}.doc h2{font-size:22px;margin:34px 0 10px}.doc h1{margin-bottom:18px}</style>
+</head>
+<body>
+<main class="doc">
+<header><i class="mk"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="78" fill="#0b0f1a"/><path fill="#f4f1ea" d="M182 120h78c49 0 78 25 78 65 0 30-18 50-44 58l62 87h-58l-53-78h-14v78h-49zm49 37v59h25c22 0 34-11 34-30 0-19-12-29-34-29z"/><rect x="116" y="372" width="280" height="14" rx="7" fill="#7cffb2"/></svg></i>Reestri.io<span><nav class="langs" aria-label="ენა, Language, Язык"><a href="/ka/terms/" lang="ka" aria-label="ქართული" aria-current="page">ქარ</a><a href="/en/terms/" lang="en" aria-label="English">Eng</a><a href="/ru/terms/" lang="ru" aria-label="Русский">Рус</a></nav></span></header>
+<h1>მომსახურების პირობები</h1>
+<p>ეს პირობები ეხება Reestri.io-ს კლიენტის ანგარიშს, სადაც საქართველოში რეგისტრირებულ კომპანიებს და მეწარმეებს ამოწმებთ.</p>
+<p>ბოლო განახლება: 14.12.2026</p>
+<h2>ვინ ვართ</h2>
+<p>Reestri.io კერძო მომსახურებაა ქუთაისიდან. ჩვენ არ ვართ საჯარო რეესტრი ან სხვა სახელმწიფო უწყება.</p>
+<p>სამართლებრივი ფორმა და სახელი: ინდივიდუალური მეწარმე სოსო ფხაკაძე.</p>
+<p>საიდენტიფიკაციო ნომერი: 60501163758</p>
+<p>მისამართი: საქართველო, ქუთაისი, შავგულიძის ქუჩა 5</p>
+<p>ელფოსტა: <a href="mailto:soso@reestri.io">soso@reestri.io</a></p>
+<p>ტელეფონი: +995 591 917 197</p>
+<h2>ვისთვისაა მომსახურება</h2>
+<p>ჩვენი მომსახურება კომპანიებისა და მეწარმეებისთვისაა. აქ შეგიძლიათ თქვენი საქმიანობისთვის შეამოწმოთ პარტნიორები, კლიენტები ან მომწოდებლები. მომსახურება არ არის განკუთვნილი ფიზიკური პირების პირადი საჭიროებებისთვის.</p>
+<h2>რას მიიღებთ</h2>
+<p>მონაცემები მოიცავს სტატუსს, დირექტორს, პარტნიორებსა და წილებს, მფლობელებს, მისამართსა და რეგისტრაციის თარიღს, იმ მოცულობით, რაც ღია წყაროებში ჩანს. ჩვენი წყაროებია საჯარო რეესტრის საძიებო სისტემა და საქსტატის ბიზნესრეგისტრი. თითოეულ პასუხს ვურთავთ წყაროსა და თარიღს.</p>
+<p>ეს მონაცემები ოფიციალური ამონაწერი არ არის. წყაროებში ცვლილებები შეიძლება დაგვიანებით აისახოს. თუ რამე აკლია ან გადამოწმებას საჭიროებს, ამას გვერდზე ვწერთ.</p>
+<p>ამონაწერის შეკვეთისას მიიღებთ საჯარო რეესტრის ოფიციალურ PDF ამონაწერს და მასში მოცემულ მონაცემებს.</p>
+<p>სს-ს აქციონერები შეგვიძლია მოვიძიოთ წლიურ ანგარიშში ან თავად კომპანიის დოკუმენტებში. შესაკვეთად მოგვწერეთ ელფოსტაზე.</p>
+<h2>ფასები</h2>
+<p>ფასები მოცემულია ლარში და საბოლოოა. საჯარო რეესტრის საფასური უკვე შედის ფასში. დამატებით არაფერს იხდით.</p>
+<div class="scroll"><table class="t"><tr><th>მომსახურება</th><th>ვადა</th><th>ფასი</th></tr><tr><td>ერთი კომპანიის ან ინდმეწარმის მონაცემები</td><td>ჩვეულებრივ, რამდენიმე წამი</td><td>5 ლარი</td></tr><tr><td>ამონაწერი</td><td>მომდევნო სამუშაო დღეს</td><td>49 ლარი</td></tr><tr><td>ამონაწერი, სამუშაო დღეს 14:00-მდე შეკვეთისას</td><td>იმავე სამუშაო დღეს</td><td>99 ლარი</td></tr><tr><td>სს-ს აქციონერების მოძიება</td><td>1-2 სამუშაო დღე</td><td>49 ლარი, მხოლოდ თუ ვიპოვეთ</td></tr></table></div>
+<p>თუ კოდი ვერ მოიძებნა ან კომპანიის შესახებ სტატუსის გარდა სხვა მონაცემები არ გვაქვს, არაფერს იხდით. იმავე კომპანიის ხელახლა ნახვა იმავე დღეს უფასოა.</p>
+<p>თუ ფასიანი შემოწმებიდან 30 დღის განმავლობაში იმავე კომპანიის ამონაწერს შეუკვეთავთ, ამონაწერის ფასს 5 ლარი აკლდება.</p>
+<p>უცხოური მშობელი კომპანიის შემოწმებას ცალკე ფასი აქვს. მას მხოლოდ თქვენი თანხმობის შემდეგ ვამოწმებთ.</p>
+<h2>ბალანსის შევსება</h2>
+<p>ბალანსს წინასწარ ავსებთ. ყოველი შეკვეთის ფასი ამ ბალანსს აკლდება.</p>
+<p>ბარათით ერთ გადახდაზე მინიმუმია 50 ლარი, მაქსიმუმი კი 5000 ლარი. ბარათის მონაცემები შეგყავთ გადახდების კომპანია Flitt-ის გვერდზე. ჩვენ მათ ვერ ვხედავთ და არ ვინახავთ. გადახდის დადასტურებისთანავე თანხა ბალანსს ემატება.</p>
+<p>შეგიძლიათ თანხა ლარში საბანკო გადარიცხვითაც ჩარიცხოთ, ჩვენი ანგარიშფაქტურის მიხედვით. ანგარიშფაქტურის მისაღებად მოგვწერეთ <a href="mailto:soso@reestri.io">soso@reestri.io</a>-ზე. მიღებულ თანხას ბალანსზე ავსახავთ არაუგვიანეს მომდევნო სამუშაო დღისა.</p>
+<h2>ბალანსი</h2>
+<p>ბალანსი მხოლოდ ჩვენი მომსახურებისთვის წინასწარ გადახდილი თანხაა. მას ვადა არ გასდის და პროცენტი არ ერიცხება. თანხას სხვა პირს ვერ გადასცემთ და სხვაგან ვერ დახარჯავთ.</p>
+<p>გამოუყენებელი თანხის დაბრუნება ნებისმიერ დროს შეგიძლიათ მოითხოვოთ. დეტალები ნახეთ გვერდზე <a href="/ka/refunds/">თანხის დაბრუნება</a>.</p>
+<h2>როგორ შეუკვეთოთ</h2>
+<p>შეიყვანეთ კოდი და დააჭირეთ ღილაკს „შემოწმება“. ამონაწერისთვის აირჩიეთ მომდევნო ან იმავე სამუშაო დღეს მიღება.</p>
+<p>დადასტურებამდე გვერდზე ნახავთ ფასს და იმას, თუ რამდენი დაგრჩებათ ბალანსზე. ამ ეტაპზე შეგიძლიათ შეკვეთა გააუქმოთ. დადასტურებისთანავე შეკვეთა გვერდზე გამოჩნდება და ნახავთ, როდის იქნება მზად.</p>
+<p>შეკვეთები და ბალანსის ისტორია თქვენს ანგარიშში რჩება. ანგარიშის გვერდი ქართულ, ინგლისურ და რუსულ ენებზეა.</p>
+<h2>როდის და სად მიიღებთ შედეგს</h2>
+<p>მონაცემებს ჩვეულებრივ რამდენიმე წამში მიიღებთ. მომდევნო დღის ამონაწერი მზად იქნება მომდევნო სამუშაო დღის 18:00-მდე. იმავე დღის ამონაწერი მზად იქნება იმავე დღის 18:00-მდე, თუ სამუშაო დღეს 14:00-მდე შეუკვეთავთ.</p>
+<p>სამუშაო დღეებია ორშაბათიდან პარასკევის ჩათვლით, გარდა საქართველოში დადგენილი უქმე დღეებისა. საათები თბილისის დროითაა.</p>
+<p>შედეგს თქვენი ანგარიშის გვერდზე მიიღებთ. ქაღალდის ასლებს არ ვაგზავნით. თუ საჯარო რეესტრი აგვიანებს, შეგატყობინებთ. PDF-ის ჩამოტვირთვას 30 დღის განმავლობაში შეძლებთ.</p>
+<h2>წვდომის კოდი</h2>
+<p>წვდომის კოდი საიდუმლოდ შეინახეთ. თუ ფიქრობთ, რომ ის სხვამაც იცის, დაუყოვნებლივ მოგვწერეთ და კოდს დავბლოკავთ. სანამ შეგვატყობინებთ, თქვენი კოდით გაკეთებული შეკვეთები თქვენს შეკვეთებად ითვლება.</p>
+<h2>კანონიერი გამოყენება</h2>
+<p>კომპანიები და პირები მხოლოდ კანონიერი საქმიანი მიზნით შეამოწმეთ და დაიცავით პერსონალურ მონაცემთა დაცვის კანონი. შედეგები შეგიძლიათ საკუთარ სამუშაოში გამოიყენოთ და თქვენს ფაილებში შეინახოთ. შედეგებს ნუ გადაყიდით და დიდი მოცულობით ნუ გამოაქვეყნებთ.</p>
+<p>თუ სანქციები ან კანონი ამას მოითხოვს, შეიძლება შეკვეთაზე უარი გითხრათ. ასეთ შემთხვევაში შეკვეთის თანხას დაგიბრუნებთ.</p>
+<h2>პასუხისმგებლობა</h2>
+<p>რეესტრში არსებულ ინფორმაციაზე პასუხისმგებელია თავად რეესტრი. თუ შეცდომა ჩვენია, გავასწორებთ ან ამ შეკვეთის თანხას დაგიბრუნებთ.</p>
+<p>კონკრეტულ შეკვეთაზე ჩვენი სრული პასუხისმგებლობა არ აღემატება ამ შეკვეთაში გადახდილ თანხას, გარდა შემთხვევებისა, როცა კანონი ასეთ შეზღუდვას არ უშვებს. გარიგების შესახებ გადაწყვეტილებას თქვენ იღებთ.</p>
+<h2>დავის გადაწყვეტა</h2>
+<p>ჯერ მოგვწერეთ <a href="mailto:soso@reestri.io">soso@reestri.io</a>-ზე. გიპასუხებთ 5 სამუშაო დღის განმავლობაში. თუ ვერ შევთანხმდებით, დავას საქართველოს სასამართლო გადაწყვეტს საქართველოს კანონმდებლობით.</p>
+<h2>პირობების ცვლილება</h2>
+<p>ახალი პირობები და ფასები მხოლოდ მათი გამოქვეყნების შემდეგ გაკეთებულ შეკვეთებზე ვრცელდება. თუ არ ეთანხმებით, შეგიძლიათ შეწყვიტოთ მომსახურებით სარგებლობა და დაიბრუნოთ გამოუყენებელი ბალანსი.</p>
+<h2>ენა</h2>
+<p>ეს პირობები გამოქვეყნებულია ქართულ, ინგლისურ და რუსულ ენებზე. თუ ტექსტებს შორის განსხვავებაა, ქართული ტექსტი მოქმედებს.</p>
+<footer><a href="/ka/">კომპანიების შემოწმება</a><a href="/ka/refunds/">თანხის დაბრუნება</a><a href="/ka/privacy/">მონაცემების დაცვა</a><a href="mailto:soso@reestri.io">soso@reestri.io</a></footer>
+</main>
+</body>
+</html>
