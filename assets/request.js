@@ -16,16 +16,21 @@ if (mode === 'note') document.querySelectorAll('[data-paid-only]').forEach(label
 if (COUNTRIES.includes(params.get('country')) && !(mode === 'note' && !['AM', 'GE'].includes(params.get('country')))) el('country').value = params.get('country');
 if (params.get('watch') === '1') {
   el('notes').value = 'Company watch, 3 months (USD 249): please watch these companies for changes in owners, directors and status.';
-  $('#needs-details').open = true;
 }
 el('companyList').value = (params.get('company') || '').slice(0, 3400);
-if (params.get('describe') === '1') $('#needs-details').open = true;
+// Preserve deep links while older cached HTML still contains the disclosure.
+const brief = $('#needs-details');
+if (brief?.tagName === 'DETAILS' && (params.get('describe') === '1' || params.get('watch') === '1')) brief.open = true;
 if (mode === 'note') {
   $('#request-title').textContent = 'Ask for a free first note.';
   $('#request-intro').textContent = 'One company, for a firm new to Reestri. Soso reviews what the public registers show.';
   $('#company-hint').textContent = 'One company only. Paid official documents are quoted separately.';
   $('#send-request').textContent = 'Ask for the free note';
   $('#deadline-field').hidden = true;
+  const needLabel = $('#request-need-label'), needHint = $('#request-need-hint');
+  if (needLabel) needLabel.textContent = 'Anything you want us to check?';
+  el('notes').placeholder = 'Tell me what you want to find out from the public registers';
+  if (needHint) needHint.textContent = 'You can leave this blank. Paid official documents are quoted separately.';
 }
 const prices = $('#request-prices');
 const priceSidebar = prices.parentElement;
