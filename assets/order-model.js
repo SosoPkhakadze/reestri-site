@@ -1,4 +1,4 @@
-export const PRICES = { AM: { pack: 350, pack_copies: 500, extract: 200, none: 0, court: 150 }, GE: { extract: 79 } };
+export const PRICES = { AM: { pack: 449, pack_copies: 599, extract: 249, none: 0, court: 150 }, GE: { extract: 79 } };
 export const DOC_LABELS = { pack: 'Extract + current charter', pack_copies: 'Extract + charter + file copies', extract: 'Official extract', none: 'Public court-case check only' };
 export function activeCompanies(state) {
   return (state.mode === 'note' ? state.companies.slice(0, 1) : state.companies).map(c => state.mode === 'note'
@@ -13,8 +13,9 @@ export function estimate(state) {
   const fees = companies.map(c => state.mode === 'note' ? 0 : companyFee(state.country, c));
   const fullSets = state.mode === 'order' && state.country === 'AM' ? companies.filter(c => c.docs === 'pack' || c.docs === 'pack_copies').length : 0;
   const fee = fees.reduce((a, b) => a + b, 0);
-  return { fee, fees, count: companies.length, costLow: fullSets * 100, costHigh: fullSets * 135, fullSets,
-    costsQuoted: state.mode === 'order' && state.country === 'AM' && fullSets !== companies.length };
+  return { fee, fees, count: companies.length, costLow: 0, costHigh: 0, fullSets,
+    // The extract and the charter include all costs. File copies and court checks can add a state fee.
+    costsQuoted: state.mode === 'order' && state.country === 'AM' && companies.some(c => c.docs === 'pack_copies' || c.court) };
 }
 export function companyError(state) {
   const companies = activeCompanies(state);

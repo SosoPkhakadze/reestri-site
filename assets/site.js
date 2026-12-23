@@ -195,7 +195,12 @@ function updateHeader() { siteHeader?.classList.toggle('scrolled', scrollY > 24)
 window.addEventListener('scroll', () => { if (!scrollFrame) { scrollFrame = true; requestAnimationFrame(updateHeader); } }, { passive: true });
 updateHeader();
 $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
-if (/^(www\.)?reestri\.io$/.test(location.hostname)) {
+// Open any page once with ?own=1 on a browser of ours and its visits are no longer counted. ?own=0 turns that off.
+try { const own = new URLSearchParams(location.search).get('own'); if (own === '1') localStorage.setItem('reestri_own', '1'); if (own === '0') localStorage.removeItem('reestri_own'); } catch {}
+const counted = (() => { try { return localStorage.getItem('reestri_own') !== '1'; } catch { return true; } })() && /^(www\.)?reestri\.io$/.test(location.hostname);
+// The first other site this visit came from. Only the site name, for this tab.
+try { const from = document.referrer ? new URL(document.referrer).hostname : ''; if (!sessionStorage.getItem('reestri_ref')) sessionStorage.setItem('reestri_ref', from && from !== location.hostname ? from.slice(0, 80) : 'direct'); } catch {}
+if (counted) {
   try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({ p: location.pathname, r: document.referrer ? new URL(document.referrer).hostname : '' })); } catch {}
 }
 
@@ -214,7 +219,7 @@ try {
   }
 } catch {}
 // Count email and phone link clicks as assists (no personal data), marked when the visit came from a tagged ad.
-if (/^(www\.)?reestri\.io$/.test(location.hostname)) {
+if (counted) {
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href^="mailto:"],a[href^="tel:"]');
     if (!a) return;

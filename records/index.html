@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Send a records request | Reestri</title><meta name="description" content="Send company names and your email. Soso will confirm availability, documents, price and timing personally. No account or payment is needed to submit."><link rel="canonical" href="https://reestri.io/records/"><meta name="theme-color" content="#132f22"><link rel="icon" href="/assets/favicon.svg?v=20261120b" type="image/svg+xml"><link rel="alternate icon" href="/assets/brand/icon-32.png?v=20261120b" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico?v=20261120b"><link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icon-180.png?v=20261120b"><link rel="preload" href="/assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=20261127a"><link rel="stylesheet" href="/assets/open-file.css?v=20261127a"><link rel="stylesheet" href="/assets/forest-amber.css?v=20261127a"><link rel="stylesheet" href="/assets/header-prices.css?v=20261127a"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Send a records request | Reestri</title><meta name="description" content="Send company names and your email. Soso will confirm availability, documents, price and timing personally. No account or payment is needed to submit."><link rel="canonical" href="https://reestri.io/records/"><meta name="theme-color" content="#132f22"><link rel="icon" href="/assets/favicon.svg?v=20261120b" type="image/svg+xml"><link rel="alternate icon" href="/assets/brand/icon-32.png?v=20261120b" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico?v=20261120b"><link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icon-180.png?v=20261120b"><link rel="preload" href="/assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=20261127a"><link rel="stylesheet" href="/assets/open-file.css?v=20261127a"><link rel="stylesheet" href="/assets/forest-amber.css?v=20261127a"><link rel="stylesheet" href="/assets/header-prices.css?v=20261127a"><link rel="stylesheet" href="/assets/finder.css?v=20261223a"><script src="/assets/finder-version.js?v=20261223a"></script><style>
 .receipt-verification{border-top:1px solid var(--line,#cdd7ce);padding-top:22px;margin:26px 0}
 .receipt-verification .verification-actions{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .receipt-verification .verification-status{margin-top:18px;max-width:52ch;overflow-wrap:anywhere}
@@ -11,8 +11,10 @@
 </style></head><body class="open-file forest-theme"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Reestri home"><img class="brand-mark" src="/assets/brand/reestri-mark.svg" width="44" height="44" alt=""><span>Reestri</span></a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-menu">Menu <span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button><nav class="nav-links" id="site-menu" aria-label="Main navigation"><a href="/records/" aria-current="page">Records</a><a href="/pricing/">Prices</a><a href="/guides/">Guides</a><a href="/about/">About</a><span class="nav-indicator" aria-hidden="true"></span></nav><a class="header-action" href="#request-prices">View prices</a></div></header><main id="main" class="wrap simple-request-page">
   <span id="order"></span>
   <noscript><style>#request-layout{display:none}</style><p class="no-script">The request form needs JavaScript. Please <a href="mailto:soso@reestri.io">email Soso</a> with the country and company names instead.</p></noscript>
+  <div id="finder"></div>
   <section id="request-layout" class="simple-request-layout">
     <div class="simple-request-main">
+      <div id="finder-back"></div>
       <div class="request-title-block"><h1 id="request-title">Send your request.</h1>
       <p class="open-intro" id="request-intro">Tell me the company. I will help with the records.</p></div>
       <div id="form-error" class="error-summary" role="alert" tabindex="-1" hidden></div>
@@ -25,8 +27,8 @@
           <label data-paid-only><input type="radio" name="country" value="KZ"><span>Kazakhstan</span></label>
           <label data-paid-only><input type="radio" name="country" value="KG"><span>Kyrgyzstan</span></label>
         </div></fieldset>
-        <label class="field">Company names or registration numbers<textarea name="companyList" rows="3" maxlength="3400" autocomplete="off" placeholder="Paste one or several companies, one per line" aria-describedby="company-hint" required></textarea><span class="hint" id="company-hint">Up to 20 companies in the same country. A name or number is enough.</span></label>
-        <label class="field" id="needs-details"><span id="request-need-label">What do you need?</span> <span class="optional">(optional)</span><textarea name="notes" rows="2" maxlength="2000" placeholder="An official extract, directors or owners, an older filing, or help choosing" aria-describedby="request-need-hint"></textarea><span class="hint" id="request-need-hint">If you're not sure, describe the question. You can also leave this blank.</span></label>
+        <label class="field"><span id="company-label">Company names or registration numbers</span><textarea name="companyList" rows="3" maxlength="3400" autocomplete="off" placeholder="Paste one or several companies, one per line" aria-describedby="company-hint" required></textarea><span class="hint" id="company-hint">Up to 20 companies in the same country. A name or number is enough.</span></label>
+        <label class="field" id="needs-details"><span id="request-need-label">What do you need?</span> <span class="optional" id="request-need-mark"></span><textarea name="notes" rows="2" maxlength="2000" placeholder="An official extract, directors or owners, an older filing, or help choosing" aria-describedby="request-need-hint"></textarea><span class="hint" id="request-need-hint">One line is enough. If you're not sure, describe the question.</span></label>
         <label class="field" id="deadline-field">Requested deadline <span class="optional">(optional)</span><input type="date" name="deadline"><span class="hint">I confirm whether the date is possible before you approve.</span></label>
         <label class="field">Your email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="you@yourfirm.com" aria-describedby="reply-email-help reply-email-review" required><span class="hint" id="reply-email-help">Double-check this address so we can reply.</span></label>
         <p class="small" id="reply-email-review" aria-live="polite" aria-atomic="true" hidden>We will reply to <strong id="reply-email-value" style="overflow-wrap:anywhere"></strong>.</p>
@@ -43,6 +45,7 @@
       </form>
     </div>
     <aside class="simple-next" aria-label="Prices and next steps">
+      <div class="file" id="finder-file"></div>
       <details class="request-prices" id="request-prices">
         <summary><span class="price-guide-title">Prices per company</span><span id="price-preview" aria-live="polite">Armenia extracts from USD 249, all costs included</span></summary>
         <div class="price-guide-body">
@@ -83,7 +86,7 @@
       </details>
       <section class="request-next-steps">
       <h2 id="next-heading">What happens next</h2>
-      <p>Reestri confirms receipt by email.</p><p>Soso replies personally with availability, price and timing.</p>
+      <p>Reestri confirms receipt by email.</p><p>Soso replies personally within one working day, with availability, price and timing.</p>
       <p class="small muted">Confirmation: <span class="email-address">orders@reestri.io</span></p>
       <p>Nothing is ordered until you approve the quote and payment arrangements.</p>
       <div class="request-direct"><a href="mailto:soso@reestri.io">soso@reestri.io</a><a href="tel:+995591917197">+995 591 917 197</a></div>
@@ -95,7 +98,8 @@
     <span class="receipt-check" aria-hidden="true">✓</span><h1 id="done-title">Request received.</h1>
     <p class="reference" id="done-reference"></p><p id="done-confirmation"></p>
     <p><span id="done-reply-label">Reply address: </span><strong id="done-reply-email" style="overflow-wrap:anywhere"></strong></p>
-    <p id="done-next">Soso will reply with availability, price and timing. Reply to the confirmation email if you want to add anything.</p>
+    <p id="done-next">Something to add? Write to <a href="mailto:soso@reestri.io">soso@reestri.io</a>.</p>
+    <ol class="next-steps" id="done-steps"></ol>
     <p class="receipt-no-payment">No records ordered. No payment due.</p>
     <section class="receipt-verification" id="receipt-verification" aria-label="Confirm your reply email" hidden>
       <p id="receipt-verification-hint"></p>
@@ -109,5 +113,6 @@
     <div class="actions"><a class="btn" href="/">Back to home</a><button type="button" class="text-button" data-print>Save this summary</button><a href="/records/">Send another request</a></div>
   </section>
 </main>
-<script type="module" src="/assets/request.js?v=20261214q"></script>
+<script type="module" src="/assets/request.js?v=20261223a"></script>
+<script type="module" src="/assets/finder.js?v=20261223a"></script>
 <footer class="site-footer"><div class="wrap"><div class="footer-main"><a class="brand" href="/" aria-label="Reestri home"><img class="brand-mark" src="/assets/brand/reestri-mark.svg" width="32" height="32" alt=""><span>Reestri</span></a><address class="footer-contact"><a href="mailto:soso@reestri.io">soso@reestri.io</a><a href="tel:+995591917197">+995 591 917 197</a><a href="https://www.linkedin.com/company/144809915/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></address></div><div class="footer-bottom"><span>Independent records service. Kutaisi, Georgia.</span><div class="footer-links"><a href="/requests/">Existing request</a><a href="/tools/">Data tools</a><a href="/coverage/">Sources and limits</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/data/">Research</a></div></div><p class="footer-languages">English, Georgian and Russian · © 2026 Reestri</p></div></footer><button class="help-launch request-help" data-open-help aria-haspopup="dialog" aria-controls="records-guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16v1"/></svg><span>Find the right record</span></button><dialog class="help-dialog" id="records-guide" aria-labelledby="guide-title"><div class="dialog-head"><h2 id="guide-title">Records guide</h2><button class="dialog-close" id="help-close" type="button">Close</button></div><div class="dialog-body"><p class="note">Quick answers and useful links.</p><label class="field">What would you like to find?<input type="search" id="help-search" placeholder="Try prices, owners or timing"></label><div class="faq-list" id="faq-list"></div><div class="faq-answer" id="faq-answer" hidden></div><p class="note" style="margin-top:25px">For a specific company or an unusual request, <a href="mailto:soso@reestri.io">contact Soso</a>.</p></div></dialog><script src="/assets/site.js?v=20261127a" defer></script></body></html>

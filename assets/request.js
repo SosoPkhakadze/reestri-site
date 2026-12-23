@@ -1,4 +1,6 @@
-import { inquiryPayload, replyAddressReview, COUNTRIES, COUNTRY_NAMES } from './request-model.js?v=20261209b';
+import { inquiryPayload, replyAddressReview, nextSteps, COUNTRIES, COUNTRY_NAMES } from './request-model.js?v=20261223a';
+import { chosen, inWords } from './finder-answers.js?v=20261223a';
+import { count, visit } from './count.js?v=20261223a';
 import { verificationRequest } from './verify-email.js?v=20261209b';
 const $ = q => document.querySelector(q);
 const form = $('#simple-request-form');
@@ -8,6 +10,8 @@ const local = ['localhost', '127.0.0.1'].includes(location.hostname) && params.g
 const api = local ? '/__dev/order' : live ? 'https://api.reestri.io/order' : 'https://reestri-desk-test.soso-pkhakadze-dev.workers.dev/order';
 const sitekey = live ? '0x4AAAAAAGKS3j4B0BufS7J-' : '1x00000000000000000000AA';
 const mode = params.get('mode') === 'note' ? 'note' : 'inquiry';
+// The finder (finder.js) leaves its five answers on the form. Then the record, price and mode come from them.
+const fromFinder = () => { try { const f = JSON.parse(form.dataset.finder || 'null'); return f && chosen(f.answers, f.level) && { ...chosen(f.answers, f.level), raw: form.dataset.finder }; } catch { return null; } };
 let sending = false, widget = null;
 // A receipt's management capability stays in this module's memory only.
 let receiptVerification = null, receiptBusy = false, cooldownTimer = null, changeBlockedUntil = 0;
@@ -30,6 +34,7 @@ if (mode === 'note') {
   const needLabel = $('#request-need-label'), needHint = $('#request-need-hint');
   if (needLabel) needLabel.textContent = 'Anything you want us to check?';
   el('notes').placeholder = 'Tell me what you want to find out from the public registers';
+ $('#request-need-mark').textContent = '(optional)';
   if (needHint) needHint.textContent = 'You can leave this blank. Paid official documents are quoted separately.';
 }
 const prices = $('#request-prices');
@@ -83,7 +88,8 @@ $('#use-email-suggestion').addEventListener('click', () => {
 updateReplyAddress();
 // Count a started request once per page view, marked when the visit came from a tagged ad (no form content is sent).
 form.addEventListener('input', () => {
-  if (!live) return;
+  count('request', fromFinder()?.answers.country || el('country').value);
+  if (!live || !visit()) return;
   let ad = ''; try { ad = sessionStorage.getItem('reestri_src') ? 'ad-visit' : ''; } catch {}
   try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({ p: '/records/start/' + mode, r: ad })); } catch {}
 }, { once: true });
@@ -103,14 +109,19 @@ if (local) {
 form.addEventListener('submit', async e => {
   e.preventDefault(); if (sending) return;
   errorBox.hidden = true;
-  const values = { mode, country: el('country').value, consent: el('consent').checked };
+  const finder = fromFinder(), asked = finder?.answers;
+  const values = { mode: finder ? finder.mode : mode, country: finder ? (COUNTRIES.includes(asked.country) ? asked.country : 'other') : el('country').value, consent: el('consent').checked };
+  if (finder) { values.finder = finder.raw; values.needNotes = finder.person && finder.needsWords; }
+  values.visit = JSON.stringify(visit() || '');
   for (const name of ['companyList','email','notes','contact','firm','deadline','website']) values[name] = name === 'email' ? el(name).value : el(name).value.trim();
+  // Only what this visitor could see is sent: the finder shows the company, the email and sometimes the question.
+  if (finder) { values.contact = values.firm = values.deadline = ''; if (!finder.person) values.notes = ''; }
   updateReplyAddress();
   try { values.source = sessionStorage.getItem('reestri_src') || ''; values.gclid = sessionStorage.getItem('reestri_gclid') || ''; } catch { values.source = ''; values.gclid = ''; }
-  const file = el('nda').files[0];
+  const file = finder ? undefined : el('nda').files[0];
   const payload = inquiryPayload(values, local ? 'local-preview' : widget !== null ? window.turnstile?.getResponse(widget) || '' : '', file);
   if (payload.error) {
-    const target = /email/.test(payload.error) ? el('email') : /company|companies|characters/.test(payload.error) ? el('companyList') : /agree/.test(payload.error) ? el('consent') : null;
+    const target = /what you need/.test(payload.error) ? el('notes') : /email/.test(payload.error) ? el('email') : /company|companies|characters/.test(payload.error) ? el('companyList') : /agree/.test(payload.error) ? el('consent') : null;
     showError(payload.error, target); return;
   }
   if (file && (file.size > 5*1024*1024 || !/\.(pdf|docx?)$/i.test(file.name))) { showError('Use a PDF or Word attachment up to 5 MB.', el('nda')); return; }
@@ -124,13 +135,17 @@ form.addEventListener('submit', async e => {
     if (!response.ok || !result.ok || !result.id) throw new Error(result.message || 'The request could not be saved.');
     $('#request-layout').hidden = true; $('#request-done').hidden = false;
     const priceAction = $('.header-action');
-    if (priceAction) priceAction.href = '/pricing/?country=' + values.country;
+    if (priceAction) { priceAction.textContent = 'View prices'; priceAction.href = '/pricing/?country=' + values.country; }
     $('#done-reference').textContent = 'Reference: ' + result.id;
     $('#done-reply-email').textContent = payload.email;
     $('#done-confirmation').textContent = local ? 'Local preview only. No request or email was sent.' : result.confirmationStatus === 'unavailable' ? 'Your request is saved. Soso will reply to ' + payload.email + '. An automatic confirmation is unavailable, so please keep this reference.' : 'Reestri will email a confirmation to ' + payload.email + ' from orders@reestri.io.';
-    if (mode === 'note') { $('#done-title').textContent = 'Free-note request received.'; $('#done-next').textContent = 'Soso will review what the public registers show and reply personally. Paid official documents are quoted separately.'; }
+    const link = result.verification?.state === 'pending' ? 'link' : local || result.confirmationStatus === 'unavailable' ? 'none' : 'sent';
+    for (const [when, what] of nextSteps({ mode: values.mode, person: finder?.person, email: link })) {
+      const li = document.createElement('li'), b = document.createElement('b'), span = document.createElement('span'); b.textContent = when; span.textContent = what; li.append(b, span); $('#done-steps').append(li);
+    }
+    if (values.mode === 'note') { $('#done-title').textContent = 'Free-note request received.'; }
     const summary = $('#done-summary');
-    for (const [index, text] of [COUNTRY_NAMES[values.country], payload.companies.map(c => c.name).join('\n'), payload.email, values.notes, values.deadline ? 'Requested deadline: ' + values.deadline : '', file ? 'Attachment: ' + file.name : ''].entries()) {
+    for (const [index, text] of [finder ? [inWords(asked, 'country') || 'Country not sure', inWords(asked, 'need'), finder.person ? '' : finder.record + ', ' + finder.price].filter(Boolean).join('\n') : COUNTRY_NAMES[values.country], payload.companies.map(c => c.name).join('\n'), payload.email, values.notes, values.deadline ? 'Requested deadline: ' + values.deadline : '', file ? 'Attachment: ' + file.name : ''].entries()) {
       if (!text) continue; const p = document.createElement('p'); p.textContent = text; if (index === 2) p.id = 'done-summary-email'; summary.append(p);
     }
     $('#receipt-email').href = 'mailto:soso@reestri.io?subject=' + encodeURIComponent('Records request ' + result.id);
@@ -138,8 +153,9 @@ form.addEventListener('submit', async e => {
     if (result.verification && typeof result.verification === 'object' && !Array.isArray(result.verification)) {
       setupReceiptVerification(result.id, payload.email, result.verification);
     }
+    document.dispatchEvent(new CustomEvent('reestri:sent'));
     $('#request-done').focus(); $('#request-done').scrollIntoView({ block: 'start' });
-    if (live) try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({p:'/records/sent/'+mode,r:''})); } catch {}
+    if (live && visit()) try { navigator.sendBeacon('https://api.reestri.io/hit', JSON.stringify({p:'/records/sent/'+values.mode,r:''})); } catch {}
   } catch (err) {
     showError((err.message === 'Failed to fetch' ? 'We could not confirm receipt. Check your connection and your inbox before resending.' : err.message) + ' Your details are still here. You can also email soso@reestri.io.');
     if (!local && widget !== null) window.turnstile?.reset(widget);
@@ -187,6 +203,7 @@ function renderReceiptVerification() {
     $('#done-next').textContent = 'Soso can reply about availability, price and timing. No records are ordered until you approve the quote and payment arrangements.';
     $('#receipt-verification-hint').textContent = 'You can keep this reference for any questions about your request.';
     $('#receipt-contact-intro').textContent = 'To update your request, ';
+    const first = $('#done-steps li span'); if (first) first.textContent = 'Your address is confirmed.';
     state.manageToken = null;
   } else {
     $('#done-title').textContent = state.state === 'pending' ? 'Check your email.' : 'Your request is saved.';

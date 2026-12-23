@@ -1,0 +1,128 @@
+/* Record finder on /records/. Everything sits under #finder or html[data-records=finder], so today's form
+   and the other pages keep their own look. Drawing: research/funnel-2026-12-23/drawings. */
+html[data-records=form] #finder,html:not([data-records]) #finder{display:none}
+html[data-records=finder] .help-launch{display:none}
+html[data-records=finder] main.simple-request-page{padding-top:44px;padding-bottom:40px;min-height:calc(100dvh - 67px);box-sizing:border-box}
+html[data-records=finder]:not([data-screen=request]) #request-layout{display:none}
+html:is([data-screen=request],[data-screen=sent])[data-records=finder] #finder{display:none}
+html[data-records=finder] :is(#finder,#request-layout){--muted:#526355;--wash:#ece6d9;--sheet:#fffdf7;--edge:#aab4a6;--mint:#d6ebd5;--green:#173c29;font-size:17px;line-height:1.5;letter-spacing:-.01em}
+/* resets stay weaker than every rule below, so no spacing gets lost */
+#finder :where(p,ul,dl,dd,h1,h2),:where(html[data-records=finder]) #request-layout :where(p,dl,dd,h1,h2){margin:0}
+#finder :where(h1,h2),#request-layout :where(h1,h2){color:var(--ink);text-wrap:balance}
+html[data-records=finder] #request-title:focus,#finder h1:focus{outline:0}
+html[data-records=finder] :is(#finder,#request-layout) :is(a,button,input,textarea):focus-visible{outline:3px solid #905720;outline-offset:3px}
+#finder button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+#finder .link,#finder-back .link{background:none;border:0;padding:6px 0;font:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink);cursor:pointer}
+
+#finder,html[data-records=finder] #request-layout{max-width:1190px;margin:0 auto;gap:0 88px;align-content:start}
+#finder,html[data-records=finder][data-screen=request] #request-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr)}
+#finder .where,#finder-back .where{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-size:16px;color:var(--muted);margin-bottom:14px}
+#finder .q h1,html[data-records=finder] #request-title{font-size:50px;line-height:1.06;font-weight:780;letter-spacing:-.052em;margin-bottom:12px;max-width:none}
+#finder .help,html[data-records=finder] #request-intro{font-size:19px;line-height:1.5;color:var(--muted);margin-bottom:26px;max-width:46ch}
+#finder .options{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:#fffdf760}
+#finder .options button{background:none;border:0;border-bottom:1px solid var(--line);min-height:66px;padding:10px 22px;text-align:left;font-size:19px;font-weight:600;color:var(--ink);transition:background-color .15s}
+#finder .options button:nth-child(odd){border-right:1px solid var(--line)}
+#finder .options button[aria-pressed=true]{background:var(--mint)}
+#finder .options button:focus-visible{outline-offset:-3px}
+#finder .options button.unsure:last-child{border:0}
+#finder .options .unsure{grid-column:1/-1;min-height:56px;font-weight:450;font-size:17px}
+#finder .options .half{grid-column:auto;min-height:66px}
+#finder .other-ways{margin-top:22px;font-size:16px;display:flex;flex-wrap:wrap;gap:4px 28px}
+#finder .other-ways a{color:var(--ink);text-underline-offset:4px;padding:4px 0}
+@media(hover:hover){#finder .options button:hover{background:#eaf1e2}}
+
+/* the open file: fills in with each answer */
+html[data-records=finder] .file{position:relative;align-self:start;margin-top:50px;background:#c9baa0;border-radius:9px 9px 7px 7px;padding:10px 12px 12px 10px}
+html[data-records=finder] .file::before{content:"";position:absolute;right:-10px;top:52px;width:22px;height:74px;background:var(--amber);border-radius:0 5px 5px 0}
+html[data-records=finder] :is(#finder,#finder-file) .sheet{position:relative;background:var(--sheet);border-radius:3px;padding:24px 26px 22px;min-height:330px;box-sizing:border-box;box-shadow:1px 1px 0 #e8e1d1,3px 3px 0 #f4eee1}
+html[data-records=finder] :is(#finder,#finder-file) .sheet h2{font-size:22px;line-height:1.3;letter-spacing:-.04em;font-weight:740;margin-bottom:14px}
+html[data-records=finder] :is(#finder,#finder-file) .sheet dl div{padding:9px 0;display:grid;grid-template-columns:104px 1fr;gap:12px;font-size:16px;line-height:1.4}
+html[data-records=finder] :is(#finder,#finder-file) .sheet dt{color:var(--muted)}
+html[data-records=finder] :is(#finder,#finder-file) .sheet dd{font-weight:640;color:var(--ink);overflow-wrap:anywhere}
+html[data-records=finder] :is(#finder,#finder-file) .sheet .blank{display:block;height:9px;margin-top:7px;background:#e9e4d8;border-radius:2px;width:70%}
+html[data-records=finder] :is(#finder,#finder-file) .sheet p{font-size:16px;margin-bottom:11px}
+
+#finder .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 16px;box-sizing:border-box;border:0;border-radius:7px;background:var(--green);color:#fff9ed;font-size:18px;font-weight:680;box-shadow:inset 0 -3px 0 var(--amber);text-decoration:none}
+#finder .btn:active{transform:scale(.985)}
+@media(hover:hover){#finder .btn:hover{background:#235438}}
+html[data-records=finder] :is(#finder,.file) .calm{font-size:15px;line-height:1.45;color:var(--muted);margin-top:13px}
+
+#finder .result h1{font-size:46px;line-height:1.07;font-weight:780;letter-spacing:-.052em;margin-bottom:12px}
+#finder .asked{font-size:18px;color:var(--muted);margin-bottom:26px}
+#finder .asked .link{padding:4px 0;margin-left:8px;font-size:16px}
+#finder .fit{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+#finder .fit h2{font-size:20px;line-height:1.3;letter-spacing:-.03em;font-weight:720;margin-bottom:8px}
+#finder .result ul{padding:0;list-style:none}
+#finder .result li{padding:0 0 10px;font-size:17px;line-height:1.42}
+#finder .alone{max-width:56ch}
+#finder .send{max-width:380px;margin-top:22px}
+#finder .ask{margin-top:16px;padding:14px 18px;background:#fbe9cd;border-radius:6px;font-size:16px;line-height:1.45;color:#3d3119}
+#finder .sample{display:flex;gap:20px;align-items:center;margin-top:24px}
+#finder .sample img{width:92px;height:118px;object-fit:cover;object-position:top;background:#fff;border:1px solid var(--line)}
+#finder .sample a{font-weight:640;color:var(--ink)}
+#finder .sample p{font-size:16px;color:var(--muted)}
+#finder .choose{align-self:start;background:var(--wash);border-radius:9px;padding:24px 24px 22px;margin-top:50px}
+#finder .choose h2{font-size:22px;line-height:1.3;letter-spacing:-.04em;font-weight:740;margin-bottom:12px}
+#finder .levels{border:1px solid var(--edge);border-radius:7px;overflow:hidden;background:#fffdf780;margin-bottom:16px}
+#finder .levels label{display:block;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+#finder .levels label:last-child{border:0}
+#finder .levels input{position:absolute;opacity:0;width:1px;height:1px}
+#finder .levels label:has(:checked){background:var(--mint)}
+#finder .levels label:has(:focus-visible){outline:3px solid #905720;outline-offset:-3px}
+#finder .levels b{display:flex;justify-content:space-between;gap:14px;font-size:17px;line-height:1.3;font-weight:680;color:var(--ink)}
+#finder .levels b span:last-child{white-space:nowrap}
+#finder .levels small{display:block;font-size:15px;line-height:1.4;margin-top:4px;color:#41564a}
+#finder .levels em{font-style:normal;font-weight:680;color:#7b4308}
+#finder .only{font-size:16px;margin-bottom:16px}
+#finder .only b{color:var(--ink);font-weight:680}
+#finder .now{font-size:33px;font-weight:780;letter-spacing:-.05em;color:var(--ink);line-height:1.15;margin-bottom:4px}
+#finder .time{font-size:16px;margin-bottom:16px}
+#finder .sticky{display:none}
+
+/* the last screen is today's form with the answered fields put away */
+#finder-back,#finder-file{display:none}
+html[data-records=finder] #finder-back{display:block}
+@media(min-width:900px){html[data-records=finder] #finder-file{display:block}}
+html[data-records=finder] #request-layout :is(.country-control,#deadline-field,.form-disclosure,.request-prices,.request-next-steps){display:none}
+html[data-records=finder] #request-layout .simple-next{padding:0;margin:0;background:none;border:0}
+html[data-records=finder] #request-layout form{max-width:560px;margin:0}
+html[data-records=finder] #request-layout #needs-details[hidden]{display:none}
+html[data-records=finder] #request-layout textarea[name=companyList]{min-height:0;height:auto;resize:none}
+#finder .trail,#finder-back .trail{display:none}
+
+/* receipt: what happens next, and when */
+.next-steps{list-style:none;margin:22px 0 24px;padding:0;max-width:640px}
+.next-steps li{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.next-steps li:last-child{border:0}
+.next-steps b{color:var(--ink);font-weight:680}
+
+@media(max-width:1250px){#finder,html[data-records=finder] #request-layout{column-gap:48px}}
+@media(max-height:700px) and (min-width:900px){html[data-records=finder] main.simple-request-page{padding-top:22px}#finder .q h1,html[data-records=finder] #request-title{font-size:42px}#finder .help,html[data-records=finder] #request-intro{font-size:17px;margin-bottom:18px}#finder .options button{min-height:56px}#finder .options .unsure{min-height:48px}html[data-records=finder] :is(#finder,#finder-file) .sheet{min-height:300px;padding:18px 24px}html[data-records=finder] :is(#finder,#finder-file) .sheet dl div{padding:7px 0}#finder .where,#finder-back .where{margin-bottom:6px}#finder .other-ways{margin-top:14px}}
+@media(max-width:899px){
+#finder,html[data-records=finder][data-screen=request] #request-layout{display:block;max-width:760px}
+#finder .file{display:none}
+html[data-records=finder] main.simple-request-page{padding-top:30px}
+#finder .trail,#finder-back .trail{display:block;font-size:16px;color:var(--muted);margin-bottom:12px}
+#finder .choose{margin-top:28px}
+}
+@media(max-width:600px){
+html[data-records=finder] :is(#finder,#request-layout){font-size:16px}
+html[data-records=finder] main.simple-request-page{padding:14px 20px 20px}
+#finder .where,#finder-back .where{margin-bottom:6px;min-height:34px}
+#finder .q h1,html[data-records=finder] #request-title{font-size:33px;margin-bottom:8px}
+#finder .help,html[data-records=finder] #request-intro{font-size:16px;margin-bottom:16px;line-height:1.4}
+#finder .trail,#finder-back .trail{margin-bottom:6px;font-size:15px}
+#finder .options.one{grid-template-columns:1fr}#finder .options.one button{border-right:0}
+#finder .options button{min-height:50px;padding:8px 16px;font-size:17px}#finder .options .unsure{min-height:46px;font-size:16px}#finder .options .half{min-height:50px}#finder .options.one .half{grid-column:1/-1}
+#finder .other-ways{margin-top:10px;gap:0 22px;font-size:15px}
+#finder .result h1{font-size:33px}#finder .asked{font-size:16px;margin-bottom:18px}#finder .fit{grid-template-columns:1fr;gap:10px}#finder .result li{font-size:16px;padding-bottom:7px}#finder .fit h2{font-size:18px;margin-bottom:4px}
+#finder .choose{margin:22px -20px 0;border-radius:0;padding:22px 20px 24px}
+#finder .sample{margin-top:14px}#finder .sample img{width:64px;height:82px}
+#finder.has-sticky{padding-bottom:76px}#finder.has-sticky .choose .btn{display:none}
+#finder .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding:11px 20px calc(11px + env(safe-area-inset-bottom));gap:16px;align-items:center;z-index:20}
+#finder .sticky div{flex:1;line-height:1.25;font-size:14px;color:var(--muted)}#finder .sticky strong{display:block;font-size:20px;font-weight:760;letter-spacing:-.04em;color:var(--ink)}#finder .sticky .btn{width:auto;min-height:50px;padding:0 20px;font-size:16px;white-space:nowrap}
+.next-steps li{grid-template-columns:1fr;gap:2px;padding:11px 0}.next-steps{margin:16px 0}
+}
+@media(max-height:660px) and (max-width:600px){#finder .q h1{font-size:29px}#finder .options button{min-height:46px}#finder .help{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#finder *{transition:none!important}}
+@media print{#finder .sticky{display:none}}
