@@ -103,8 +103,20 @@ if (local) {
       'expired-callback': () => window.turnstile.reset(widget) });
   };
   const script = document.createElement('script'); script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onSimpleTurnstile&render=explicit'; script.async = true; script.defer = true;
-  script.onerror = () => { errorBox.textContent = 'The security check could not load. You can email your request to soso@reestri.io.'; errorBox.hidden = false; };
+  script.onerror = () => { blocked = true; errorBox.textContent = 'The security check could not load. You can email your request to soso@reestri.io.'; errorBox.hidden = false; };
   document.head.append(script);
+}
+// The security check can take a while. Someone who sends early waits here instead of getting an error, and is told when a click is needed.
+let blocked = false; // a company network can block the check completely
+async function securityCheck() {
+  let told = false;
+  for (const end = Date.now() + 60000; Date.now() < end; await new Promise(r => setTimeout(r, 300))) {
+    if (blocked || !form.offsetParent) return ''; // went back meanwhile: nothing is sent
+    const token = widget !== null ? window.turnstile?.getResponse(widget) : '';
+    if (token) { if (told) errorBox.hidden = true; return token; }
+    if (!told && $('#turnstile').getBoundingClientRect().height > 20) { told = true; errorBox.textContent = 'Tick the box above the button. Your request is sent right after.'; errorBox.hidden = false; $('#turnstile').scrollIntoView({ block: 'center' }); }
+  }
+  return '';
 }
 form.addEventListener('submit', async e => {
   e.preventDefault(); if (sending) return;
@@ -125,10 +137,14 @@ form.addEventListener('submit', async e => {
     showError(payload.error, target); return;
   }
   if (file && (file.size > 5*1024*1024 || !/\.(pdf|docx?)$/i.test(file.name))) { showError('Use a PDF or Word attachment up to 5 MB.', el('nda')); return; }
-  if (!payload.fd.get('turnstile')) { showError('The security check has not finished. Wait a moment, then send again. You can also email soso@reestri.io.'); return; }
   sending = true; form.setAttribute('aria-busy', 'true');
   const button = $('#send-request'), original = button.textContent;
   button.disabled = true; button.textContent = 'Sending request…';
+  if (!payload.fd.get('turnstile')) {
+    const token = await securityCheck();
+    if (!token) { sending = false; form.removeAttribute('aria-busy'); button.disabled = false; button.textContent = original; showError(blocked ? 'The security check could not load. Please email your request to soso@reestri.io.' : 'The security check has not finished. Send again, or email your request to soso@reestri.io.'); return; }
+    payload.fd.set('turnstile', token);
+  }
   try {
     const response = await fetch(api, { method: 'POST', body: payload.fd });
     const result = await response.json().catch(() => ({}));
