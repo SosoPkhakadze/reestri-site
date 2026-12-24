@@ -22,10 +22,10 @@ const GE1 = { name: 'Extract with English summary', what: 'The official extract 
 const GE2 = { name: 'Extract and company watch', what: 'The same, then 3 months of weekly checks', price: 'USD 79 + 249', time: 'Watch starts after the extract' };
 const ge = (shows, limits, rec = 0, levels = [GE1, GE2]) => ({ title: 'Georgian registry extract', price: levels[rec].price, time: levels[rec].time, rush: 'Same day: + USD 45', shows, limits, levels, rec, samples: [S.ge, S.geRaw], cost: 'State fee and English summary included' });
 
-const AM1 = { name: 'Extract', what: 'State Register extract. All costs included', price: 'USD 249', time: 'Usually the same or next working day after filing' };
-const AM2 = { name: 'Extract and current charter', what: 'Adds the company\'s rules, including limits on who may sign', price: 'USD 449', time: 'Charter often 1 to 2 working days, up to 7' };
+const AM1 = { name: 'Extract with English summary', what: 'The official extract, your question answered in English, and the declared beneficial owners if filed. All costs included', price: 'USD 249', time: 'Usually the same or next working day after filing' };
+const AM2 = { name: 'The same, with the current charter', what: 'Adds the company\'s rules, including limits on who may sign', price: 'USD 449', time: 'Charter often 1 to 2 working days, up to 7' };
 const AM3 = { name: 'Full file with filed changes', what: 'Adds the filed changes you name. State fee at cost', price: 'USD 599 + state fee', time: 'Confirmed in your quote' };
-const am = (title, rec, shows, limits) => ({ title, price: [AM1, AM2, AM3][rec].price, time: [AM1, AM2, AM3][rec].time, shows, limits, levels: [AM1, AM2, AM3], rec, samples: [S.am], cost: 'State fees and the local law firm included' });
+const am = (title, rec, shows, limits) => ({ title, price: [AM1, AM2, AM3][rec].price, time: [AM1, AM2, AM3][rec].time, shows, limits, levels: [AM1, AM2, AM3], rec, samples: [S.am], cost: 'English summary, state fees and the local law firm included' });
 
 const TR1 = { name: 'Basic pack', what: 'Registry summary, up to 4 Gazette notices, English summary', price: 'USD 290', time: '2 to 4 working days' };
 const TR2 = { name: 'Full history pack', what: 'All Gazette notices, articles and amendments, English summary', price: 'USD 550', time: '2 to 4 working days' };
@@ -52,7 +52,7 @@ const TABLE = {
     court: () => person('We do not sell a Georgian court check. The company extract, USD 79, does show registered court bans, pledges and tax liens.', { samples: [S.ge] }),
   },
   AM: {
-    own: () => am('Armenian registry extract', 0, ['Founders and participants of an LLC', 'The director and registered details'], ['Shareholders of a CJSC or OJSC. The register does not hold them', 'Earlier owners. Those are in the filed changes']),
+    own: () => am('Armenian registry extract', 0, ['Founders and participants of an LLC', 'The beneficial owners the company has declared, if it filed them', 'The director and registered details'], ['Shareholders of a CJSC or OJSC. The register does not hold them', 'Earlier owners. Those are in the filed changes']),
     sign: () => am('Armenian extract and charter', 1, ['The registered director', 'Limits on signing, where the charter sets them'], ['Powers of attorney the company gave privately']),
     active: () => ({ ...am('Armenian registry extract', 0, ['Status, and any liquidation on file', 'Registration date, tax ID and address'], ['Whether the company really trades, or its accounts']), title: 'Free first note', price: NOTE.price, time: NOTE.time, levels: [NOTE, AM1, AM2], rec: 0, cost: 'One company. No official document' }),
     property: ({ have }) => have === 'address'

@@ -1,7 +1,7 @@
 // The record finder on /records/: five questions, the record that answers them, then the existing request form
 // with two fields left. Design approved by Soso on 23 December 2026 (research/funnel-2026-12-23/drawings).
 // Answers stay in this tab (sessionStorage), so Back keeps them and a reload resumes. Typed text is never stored.
-import { COUNTRIES, NEEDS, USES, HAVE, SOON, STEPS, FREE_REGISTER, answer, chosen, inWords, readAnswers } from './finder-answers.js?v=20261224b';
+import { COUNTRIES, NEEDS, USES, HAVE, SOON, STEPS, FREE_REGISTER, answer, chosen, inWords, readAnswers } from './finder-answers.js?v=20261225a';
 import { count } from './count.js?v=20261223a';
 
 const root = document.documentElement, box = document.getElementById('finder'), form = document.getElementById('simple-request-form');
