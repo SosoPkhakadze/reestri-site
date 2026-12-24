@@ -21,6 +21,9 @@ Prices are per company in USD and include local fees unless noted:
 
 ## Country guides
 
+- [How to read a Georgian company extract](https://reestri.io/guides/how-to-read-a-georgian-company-extract/)
+- [How to read an Armenian company record](https://reestri.io/guides/how-to-read-an-armenian-company-record/)
+- [How to read a Turkish registry record](https://reestri.io/guides/how-to-read-a-turkish-trade-registry-record/)
 - [Georgian company extract in English](https://reestri.io/guides/georgian-company-extract-in-english/)
 - [Check a Georgian company](https://reestri.io/guides/check-a-georgian-company/)
 - [Verify an Armenian company](https://reestri.io/guides/verify-an-armenian-company/)

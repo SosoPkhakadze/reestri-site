@@ -65,3 +65,14 @@ a.cr-name:hover,a.cr-name:focus-visible{text-decoration:underline;text-decoratio
 @media(max-width:1100px){.home-film h2{font-size:29px}}
 @media(max-width:760px){.home-film{padding-top:40px}.home-film h2{font-size:25px}.film-play-badge{font-size:15px;padding:12px 19px 12px 15px}}
 @media(prefers-reduced-motion:reduce){.film-play-badge{transition:none}}
+/* Price, time and refund beside the button, and the two phone overlaps, 24 Dec 2026. */
+.starter-terms{grid-column:1/-1;margin-top:4px;font-size:14px;line-height:1.5;color:var(--text)}
+.starter-terms p{margin:0}
+.starter-terms p+p{margin-top:2px;font-size:13px;color:var(--muted)}
+.starter-terms strong{color:var(--green)}
+@media(max-width:760px){
+.forest-hero-copy p,.forest-hero-copy .hero-who{max-width:calc(57% - 20px)}
+.help-launch{position:static;margin:0 auto 24px}
+}
+@media(max-height:720px){.help-launch{position:static;margin:0 auto 24px}}
+@media(min-width:761px) and (max-width:1000px){.forest-hero-copy p,.forest-hero-copy .hero-who{max-width:350px}.forest-hero-copy .desktop-break{display:none}}

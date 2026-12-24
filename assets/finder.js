@@ -19,6 +19,10 @@ const Q = {
 const NEED_LINE = { own: 'who owns it', sign: 'who can sign', active: 'whether it is active', property: 'what property it has', court: 'court cases', other: 'something else' };
 const SAMPLE_PICTURE = ['GE', 'AM', 'TR'];
 const KEY = 'reestri_finder';
+// The company typed on the home page. It is only read from the address and shown again, never counted.
+const given = params.get('from') === 'home' ? (params.get('company') || '').trim().slice(0, 160) : '';
+// With a company in hand, "What do you already have?" is answered. A property needs its address, so there we still ask.
+const skipHave = () => !!given && a.need !== 'property';
 let a = {}, level = null, screen = 'country', drawnAt = 0, fromLink = false, started = false;
 
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ a, level })); } catch {} };
@@ -26,6 +30,7 @@ const word = k => inWords(a, k);
 function formLink() {
   const p = new URLSearchParams({ form: '1' });
   if (COUNTRIES[a.country] && a.country !== 'other') p.set('country', a.country);
+  if (given) p.set('company', given);
   if (params.get('test') === '1') p.set('test', '1');
   return esc('/records/?' + p);
 }
@@ -36,7 +41,7 @@ const aside = html => `<aside class="file" aria-label="Your answers so far">${ht
 
 function question(k) {
   const i = STEPS.indexOf(k), set = SETS[k];
-  const trail = STEPS.slice(0, i).map(word).filter(Boolean).join(', ');
+  const trail = [given, ...STEPS.slice(0, i).filter(s => !(s === 'have' && skipHave())).map(word)].filter(Boolean).join(', ');
   return `<section class="q"><div class="where">${i ? '<button type="button" class="link" data-back>Back</button>' : '<span>Find the right record</span>'}<span>${i + 1} of 5</span></div>
   ${trail ? `<p class="trail">${esc(trail)}</p>` : ''}<h1 tabindex="-1">${Q[k][0]}</h1><p class="help">${Q[k][1]}</p>
   <div class="options ${['use', 'have', 'soon'].includes(k) ? 'one' : ''}">${Object.entries(set).map(([v, t]) => `<button type="button" data-pick="${v}" aria-pressed="${a[k] === v}">${esc(t)}</button>`).join('')}<button type="button" class="unsure ${Object.keys(set).length % 2 ? 'half' : ''}" data-pick="unsure" aria-pressed="${a[k] === 'unsure'}">${k === 'soon' ? 'I don\'t know yet' : 'Not sure'}</button></div>
@@ -58,7 +63,8 @@ function result() {
   <section class="choose" aria-label="Price"><h2>${r.levels.length > 1 ? 'Choose what you need' : 'What you order'}</h2>
   ${r.levels.length > 1 ? `<div class="levels" role="radiogroup" aria-label="Choose what you need">${r.levels.map((x, i) => `<label><input type="radio" name="level" value="${i}" ${i === level ? 'checked' : ''}><b><span>${esc(x.name)}</span><span>${esc(x.price)}</span></b><small>${i === r.rec ? '<em>Recommended for your question.</em> ' : ''}${esc(x.what)}</small></label>`).join('')}</div>` : `<p class="only"><b>${esc(l.name)}</b><br>${esc(l.what)}</p>`}
   <p class="now">${esc(price)}</p><p class="time">${esc(time)}${r.rush && main ? `<br>${esc(r.rush)}` : ''}</p>
-  ${cta('Ask for this record')}<p class="calm">${main ? esc(r.cost) + '. ' : ''}${price === 'Free' ? '' : 'Soso confirms the price in writing before you pay.'}</p></section>
+  ${cta('Ask for this record')}<p class="calm">${main ? esc(r.cost) + '. ' : ''}${price === 'Free' ? '' : 'Soso confirms the price in writing before you pay.'}</p>
+  ${price === 'Free' || l.name === FREE_REGISTER ? '' : `<p class="calm">If the record can't be obtained, you get its price back, minus any official fee already spent on trying. <a href="/refunds/">Refunds</a></p>`}</section>
   <div class="sticky"><div><strong>${esc(price)}</strong>${esc(time)}</div>${cta('Ask for this')}</div>`;
 }
 const HAVE_FIELD = {
@@ -73,7 +79,7 @@ function request() {
   const c = chosen(a, level), [label, hint, example] = HAVE_FIELD[a.have] || ['Company name or number', 'Or what you know about it.', 'As written in your papers'];
   form.dataset.finder = JSON.stringify({ answers: a, level });
   document.getElementById('request-title').textContent = c.person ? 'What should Soso check?' : 'Which company?';
-  document.getElementById('request-intro').textContent = c.needsWords ? 'Three short things and it is sent.' : 'We have your answers. Two things are missing.';
+  document.getElementById('request-intro').textContent = c.needsWords ? 'Three short things and it is sent.' : given ? 'Check the company and add your email.' : 'We have your answers. Two things are missing.';
   document.getElementById('finder-back').innerHTML = `<div class="where"><button type="button" class="link" data-back>Back</button><span></span></div><p class="trail">${esc(c.person ? asked() : `${COUNTRIES[a.country]}, ${c.record}, ${c.price}`)}</p>`;
   document.getElementById('finder-file').innerHTML = file(c.person ? '' : `<div><dt>Record</dt><dd>${esc(c.record)}</dd></div><div><dt>Price</dt><dd>${esc(c.price)}</dd></div>`);
   document.getElementById('company-label').textContent = label;
@@ -100,12 +106,15 @@ function counted() {
 function go(next) { screen = next; save(); history.pushState({ finder: screen }, ''); draw(true); counted(); }
 const afterPick = k => {
   const toPerson = ['country', 'need'].includes(k) && ['unsure', 'other'].includes(a[k]);
-  return toPerson || k === 'soon' ? 'answer' : STEPS[STEPS.indexOf(k) + 1];
+  if (toPerson || k === 'soon') return 'answer';
+  const next = STEPS[STEPS.indexOf(k) + 1];
+  return next === 'have' && skipHave() ? 'soon' : next;
 };
 function back() {
   if (screen === 'request') return go('answer');
   if (screen === 'answer') return go(['country', 'need'].find(k => ['unsure', 'other'].includes(a[k])) || [...STEPS].reverse().find(k => a[k] !== undefined) || 'country');
-  go(STEPS[Math.max(0, STEPS.indexOf(screen) - 1)]);
+  const before = STEPS[Math.max(0, STEPS.indexOf(screen) - 1)];
+  go(before === 'have' && skipHave() ? 'use' : before);
 }
 function click(e) {
   const t = e.target.closest('button,a'); if (!t) return;
@@ -117,6 +126,7 @@ function click(e) {
     // "Not sure" leads straight to a person, so later answers from an earlier try no longer count.
     if (afterPick(screen) === 'answer') for (const k of STEPS.slice(STEPS.indexOf(screen) + 1)) delete a[k];
     count(screen, a.country, a[screen]);
+    if (screen === 'use' && skipHave()) { a.have = /^[\d\s.-]{6,}$/.test(given) ? 'number' : 'name'; count('have', a.country, a.have); }
     go(afterPick(screen));
   } else if ('request' in t.dataset) go('request');
   else if ('change' in t.dataset) go('need');

@@ -20,7 +20,8 @@
   }
   root.dataset.version = TEST.on ? TEST.name + '.' + version : version;
   // These links ask for the form itself: a free note, a company watch, a described need, a named company, a list.
-  var plain = ['mode', 'describe', 'watch', 'company', 'form'].some(function (k) { return q.has(k); }) || /^#(order|request-prices)$/.test(location.hash);
+  // The home page form also names a company, but goes through the finder, which carries the name along.
+  var plain = ['mode', 'describe', 'watch', 'company', 'form'].some(function (k) { return q.has(k) && !(k === 'company' && q.get('from') === 'home'); }) || /^#(order|request-prices)$/.test(location.hash);
   root.dataset.records = plain ? 'form' : version;
   // If the finder's own script did not load or failed, show the form instead of an empty page.
   addEventListener('load', function () {
