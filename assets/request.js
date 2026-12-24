@@ -1,5 +1,5 @@
 import { inquiryPayload, replyAddressReview, nextSteps, COUNTRIES, COUNTRY_NAMES } from './request-model.js?v=20261223a';
-import { chosen, inWords } from './finder-answers.js?v=20261223a';
+import { chosen, inWords } from './finder-answers.js?v=20261224a';
 import { count, visit } from './count.js?v=20261223a';
 import { verificationRequest } from './verify-email.js?v=20261209b';
 const $ = q => document.querySelector(q);

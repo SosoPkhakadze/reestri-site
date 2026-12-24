@@ -97,7 +97,7 @@ export function answer(a) {
   const r = structuredClone(TABLE[a.country][a.need](a));
   if (r.person) return r;
   // Georgia, "is it active": a free note answers it, unless an official paper is needed.
-  if (a.country === 'GE' && a.need === 'active') r.title = r.rec === 0 ? 'Free first note' : r.title;
+  if (a.country === 'GE' && a.need === 'active') Object.assign(r, { title: 'Free first note', cost: 'One company. No official document' });
   const official = a.use === 'court';
   if (a.need === 'active' && official && a.country !== 'TR') {
     const i = r.levels.findIndex(l => !['Free first note', 'Ministry of Justice free extract'].includes(l.name));

@@ -133,3 +133,19 @@ html[data-records=finder] main.simple-request-page{padding:14px 20px 20px}
 #finder progress::-webkit-progress-bar{background:#cdd6c9}
 #finder progress::-webkit-progress-value{background:var(--green)}
 #finder progress::-moz-progress-bar{background:var(--green)}
+/* The sample page, price, usual time and refund line together. Drawing approved by Soso, 24 Dec 2026. */
+#finder .proof{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 36px;align-items:start}
+#finder .proof.plain{grid-template-columns:1fr}
+#finder .proof .terms{display:none}
+#finder .proof .fit{grid-template-columns:1fr;gap:20px}
+#finder .page{display:block;color:var(--ink);font-size:16px;font-weight:640}
+#finder .page img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--edge);border-radius:3px;box-shadow:0 10px 26px #132f2224;margin-bottom:12px}
+@media(max-width:899px){
+#finder .proof{grid-template-columns:136px minmax(0,1fr);gap:18px 18px}
+#finder .proof .terms{display:block;font-size:15px;line-height:1.4;color:var(--muted)}
+#finder .proof .terms p+p{margin-top:7px}
+#finder .proof .terms .now{font-size:30px;margin:0}#finder .proof .terms .time{font-size:16px;font-weight:640;color:var(--ink);margin:2px 0 0}
+#finder .proof .fit{grid-column:1/-1;gap:12px}
+#finder .page{font-size:15px}#finder .page img{margin-bottom:8px}
+#finder .choose>.now,#finder .choose>.time,#finder .choose>.refund,#finder .choose .cost{display:none}
+}
