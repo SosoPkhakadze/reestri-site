@@ -76,3 +76,27 @@ a.cr-name:hover,a.cr-name:focus-visible{text-decoration:underline;text-decoratio
 }
 @media(max-height:720px){.help-launch{position:static;margin:0 auto 24px}}
 @media(min-width:761px) and (max-width:1000px){.forest-hero-copy p,.forest-hero-copy .hero-who{max-width:350px}.forest-hero-copy .desktop-break{display:none}}
+/* First phone screen: tapping the country starts the request. Chosen by Soso, 24 Dec 2026. */
+.forest-hero-copy .phone-intro,.pick-country.forest-request-panel{display:none}
+@media(max-width:760px){
+.forest-hero-inner{min-height:0;padding-top:18px;padding-bottom:74px}
+.forest-hero h1{font-size:clamp(28px,8vw,34px)}
+.hero-mint-line,.forest-hero-copy p.full-intro,.forest-hero-copy .hero-who{display:none}
+.forest-hero-copy p.phone-intro{display:block;font-size:16px;line-height:1.4;margin-top:12px;max-width:none}
+.forest-dossier{top:20px;right:18px;width:76px;height:74px}
+.forest-starter-wrap{margin-top:-58px}
+.forest-request-panel{gap:13px;padding:16px 16px 18px}
+.forest-request-panel h2{font-size:21px}
+.request-starter{display:none!important}
+.pick-country.forest-request-panel{display:flex}
+.forest-request-panel.pick-country h2{margin:0}
+.pick-country ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pick-country li,.pick-country li+li{margin:0;padding:0;border:0}
+.pick-country li a{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:6px 13px;border:1px solid #9fb0a3;border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;font-size:17px;font-weight:700;line-height:1.25}
+.pick-country li a small{font-size:14px;font-weight:500;color:var(--green)}
+.pick-country li a:active,.pick-country li a:focus-visible{background:var(--green);color:#fff}
+.pick-country li a:active small,.pick-country li a:focus-visible small{color:#fff}
+.pick-country .more{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0;font-size:15px}
+.pick-country .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:600}
+.pick-country .calm{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+}

@@ -126,3 +126,10 @@ html[data-records=finder] main.simple-request-page{padding:14px 20px 20px}
 @media(max-height:660px) and (max-width:600px){#finder .q h1{font-size:29px}#finder .options button{min-height:46px}#finder .help{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){#finder *{transition:none!important}}
 @media print{#finder .sticky{display:none}}
+
+/* Progress beside "2 of 5". */
+#finder .step{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+#finder progress{appearance:none;-webkit-appearance:none;width:112px;height:5px;border:0;border-radius:3px;overflow:hidden;background:#cdd6c9}
+#finder progress::-webkit-progress-bar{background:#cdd6c9}
+#finder progress::-webkit-progress-value{background:var(--green)}
+#finder progress::-moz-progress-bar{background:var(--green)}

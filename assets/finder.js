@@ -42,7 +42,7 @@ const aside = html => `<aside class="file" aria-label="Your answers so far">${ht
 function question(k) {
   const i = STEPS.indexOf(k), set = SETS[k];
   const trail = [given, ...STEPS.slice(0, i).filter(s => !(s === 'have' && skipHave())).map(word)].filter(Boolean).join(', ');
-  return `<section class="q"><div class="where">${i ? '<button type="button" class="link" data-back>Back</button>' : '<span>Find the right record</span>'}<span>${i + 1} of 5</span></div>
+  return `<section class="q"><div class="where">${i ? '<button type="button" class="link" data-back>Back</button>' : '<span>Find the right record</span>'}<span class="step"><progress max="5" value="${i + 1}" aria-hidden="true"></progress>${i + 1} of 5</span></div>
   ${trail ? `<p class="trail">${esc(trail)}</p>` : ''}<h1 tabindex="-1">${Q[k][0]}</h1><p class="help">${Q[k][1]}</p>
   <div class="options ${['use', 'have', 'soon'].includes(k) ? 'one' : ''}">${Object.entries(set).map(([v, t]) => `<button type="button" data-pick="${v}" aria-pressed="${a[k] === v}">${esc(t)}</button>`).join('')}<button type="button" class="unsure ${Object.keys(set).length % 2 ? 'half' : ''}" data-pick="unsure" aria-pressed="${a[k] === 'unsure'}">${k === 'soon' ? 'I don\'t know yet' : 'Not sure'}</button></div>
   ${i === 0 || (k === 'need' && fromLink) ? `<p class="other-ways"><a href="${formLink()}">I know what I need</a><a href="${formLink()}">I have a list of companies</a></p>` : ''}</section>${i ? aside(file()) : aside(FIRST)}`;
