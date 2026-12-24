@@ -28,7 +28,7 @@ Prices are per company in USD and include local fees unless noted:
 - [Check a Georgian company](https://reestri.io/guides/check-a-georgian-company/)
 - [Verify an Armenian company](https://reestri.io/guides/verify-an-armenian-company/)
 - [Armenian beneficial owners](https://reestri.io/guides/armenia-beneficial-owners/)
-- [Turkish company registry records in English](https://reestri.io/guides/turkish-company-registry-extract/)
+- [What a Turkish company record shows, and what it does not](https://reestri.io/guides/turkish-company-registry-extract/)
 - [Turkish Trade Registry Gazette notices](https://reestri.io/guides/turkish-trade-registry-gazette/)
 - [Uzbekistan company extract](https://reestri.io/guides/uzbekistan-company-extract/)
 - [Kazakhstan company registry check by BIN](https://reestri.io/guides/kazakhstan-company-registry/)
