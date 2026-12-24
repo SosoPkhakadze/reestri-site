@@ -18,7 +18,7 @@ const person = (why, extra = {}) => ({ person: true, title: 'Soso will check thi
 const NOTE = { name: 'Free first note', what: 'Status and what is on file, for one company', price: 'Free', time: 'Usually the same working day' };
 const WATCH = { name: 'Company watch, 3 months', what: 'Weekly checks, up to 10 companies. Does not renew itself', price: 'USD 249', time: 'Starts after the record' };
 
-const GE1 = { name: 'Extract with English summary', what: 'The official extract as a PDF, and what it says in English', price: 'USD 79', time: 'Normally one working day' };
+const GE1 = { name: 'Extract with English summary', what: 'The official extract as a PDF, and your question answered in English, with the page behind it', price: 'USD 79', time: 'Normally one working day' };
 const GE2 = { name: 'Extract and company watch', what: 'The same, then 3 months of weekly checks', price: 'USD 79 + 249', time: 'Watch starts after the extract' };
 const ge = (shows, limits, rec = 0, levels = [GE1, GE2]) => ({ title: 'Georgian registry extract', price: levels[rec].price, time: levels[rec].time, rush: 'Same day: + USD 45', shows, limits, levels, rec, samples: [S.ge, S.geRaw], cost: 'State fee and English summary included' });
 

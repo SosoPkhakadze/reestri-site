@@ -1,7 +1,7 @@
 // The record finder on /records/: five questions, the record that answers them, then the existing request form
 // with two fields left. Design approved by Soso on 23 December 2026 (research/funnel-2026-12-23/drawings).
 // Answers stay in this tab (sessionStorage), so Back keeps them and a reload resumes. Typed text is never stored.
-import { COUNTRIES, NEEDS, USES, HAVE, SOON, STEPS, FREE_REGISTER, answer, chosen, inWords, readAnswers } from './finder-answers.js?v=20261224a';
+import { COUNTRIES, NEEDS, USES, HAVE, SOON, STEPS, FREE_REGISTER, answer, chosen, inWords, readAnswers } from './finder-answers.js?v=20261224b';
 import { count } from './count.js?v=20261223a';
 
 const root = document.documentElement, box = document.getElementById('finder'), form = document.getElementById('simple-request-form');
@@ -59,11 +59,11 @@ function result() {
   const price = main ? r.price : l.price, time = main ? r.time : l.time;
   const page = sample && SAMPLE_SHOWS[a.country]?.test(l.name), free = price === 'Free' || l.name === FREE_REGISTER;
   return `<section class="result">${head}<h1 tabindex="-1">${esc(r.title)}</h1><p class="asked">${esc(asked())} <button type="button" class="link" data-change>Change</button></p>
-  <div class="proof${page ? '' : ' plain'}">${page ? `<a class="page" href="${esc(sample[1])}" target="_blank" rel="noopener" data-sample><img src="/assets/finder/sample-${a.country}.jpg" width="496" height="702" alt="First page of the sample, made from public records"><span>Open the sample</span></a>` : ''}
+  <div class="proof${page ? '' : ' plain'}">${page ? `<a class="page" href="${esc(sample[1])}" target="_blank" rel="noopener" data-sample><img src="/assets/finder/sample-${a.country}.jpg?v=20261224a" width="496" height="702" alt="First page of the sample, made from public records"><span>Open the sample</span></a>` : ''}
   <div class="terms"><p class="now">${esc(price)}</p><p class="time">${esc(time)}</p>${main ? `<p>${r.rush ? esc(r.rush) + '. ' : ''}${esc(r.cost)}.</p>` : ''}${free ? '' : `<p>If the record can't be obtained, you get its price back, minus any official fee already spent on trying. <a href="/refunds/">Refunds</a></p>`}</div>
   <div class="fit"><div><h2>Shows</h2><ul>${r.shows.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h2>Doesn't show</h2><ul>${r.limits.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
   ${r.ask ? `<p class="ask">${esc(r.ask)}</p>` : ''}
-  ${sample && !page ? `<div class="sample">${SAMPLE_PICTURE.includes(a.country) ? `<img src="/assets/finder/sample-${a.country}.jpg" width="92" height="118" alt="First page of the sample">` : ''}<p><a href="${esc(sample[1])}" target="_blank" rel="noopener" data-sample>${esc(sample[0])}</a><br>Made from public records.</p></div>` : ''}</section>
+  ${sample && !page ? `<div class="sample">${SAMPLE_PICTURE.includes(a.country) ? `<img src="/assets/finder/sample-${a.country}.jpg?v=20261224a" width="92" height="118" alt="First page of the sample">` : ''}<p><a href="${esc(sample[1])}" target="_blank" rel="noopener" data-sample>${esc(sample[0])}</a><br>Made from public records.</p></div>` : ''}</section>
   <section class="choose" aria-label="Price"><h2>${r.levels.length > 1 ? 'Choose what you need' : 'What you order'}</h2>
   ${r.levels.length > 1 ? `<div class="levels" role="radiogroup" aria-label="Choose what you need">${r.levels.map((x, i) => `<label><input type="radio" name="level" value="${i}" ${i === level ? 'checked' : ''}><b><span>${esc(x.name)}</span><span>${esc(x.price)}</span></b><small>${i === r.rec ? '<em>Recommended for your question.</em> ' : ''}${esc(x.what)}</small></label>`).join('')}</div>` : `<p class="only"><b>${esc(l.name)}</b><br>${esc(l.what)}</p>`}
   <p class="now">${esc(price)}</p><p class="time">${esc(time)}${r.rush && main ? `<br>${esc(r.rush)}` : ''}</p>
